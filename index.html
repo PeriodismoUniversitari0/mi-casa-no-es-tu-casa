@@ -67,15 +67,7 @@ button{font:inherit;color:inherit}
 .note{font-size:14px;color:var(--muted);border-left:4px solid var(--warn);padding-left:12px;max-width:68ch}
 .chip{display:inline-block;font-size:12px;line-height:20px;padding:0 9px;border-radius:999px;border:1px solid var(--soft-line);color:var(--muted);white-space:nowrap;vertical-align:1px;background:var(--surface)}
 .chip.est{border-style:dashed}
-
-/* ---------- 3. MARCADORES DE CONTENIDO PENDIENTE ---------- */
-/* Todo lo que está en <mark class="ph"> es un dato de demostración o pendiente de verificar.
-   Búscalo con Ctrl+F «[» o usa el botón «Pendientes» del pie de página. */
-mark.ph{background:var(--yellow);color:#16150F;padding:0 .3em;border-radius:3px;font-weight:600;font-family:"Public Sans",sans-serif;font-style:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-h1 mark.ph,h2 mark.ph,h3 mark.ph,h4 mark.ph,summary mark.ph{font:inherit;padding:0 .1em;text-transform:none}
-mark.ph.flash{outline:3px solid var(--warn);outline-offset:2px;animation:flash 1.4s ease 2}
 @keyframes flash{50%{background:#fff}}
-.demo-flag{display:inline-block;background:var(--yellow);color:#16150F;font:700 11px/1 "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px}
 
 /* ---------- 4. BARRA Y MENÚ ---------- */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:60}
@@ -218,6 +210,14 @@ summary:hover{color:var(--warn-ink)}
 .thumb .tt{display:block;padding:10px 12px 12px;font-size:13.5px;line-height:1.3}
 .thumb .tt strong{display:block;font-weight:700;margin-bottom:2px}
 .thumb .tt span{color:var(--muted)}
+.person .key{display:block;width:26px;height:34px;margin:14px 14px 0;color:var(--warn-ink);background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.img-credit{position:absolute;z-index:3;top:12px;right:14px;max-width:calc(100% - 28px);font:500 11px/1.3 "Public Sans",sans-serif;color:rgba(255,255,255,.78);background:rgba(14,14,12,.5);padding:3px 8px;border-radius:3px;text-decoration:none}
+.img-credit:hover,.img-credit:focus-visible{color:#fff;text-decoration:underline}
+#case-dialog .img-credit{top:auto;bottom:10px;right:14px}
+.cd-ol,.cd-ul{margin:8px 0 12px;padding-left:22px}.cd-ol li,.cd-ul li{margin:6px 0}
+#case-dialog .note,.reading-body .note{font-style:italic;color:var(--muted)}
+#case-dialog h5{font:400 20px Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;margin:16px 0 6px}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:10px}
 .stage-hint{font-size:13px;color:var(--muted);margin-top:4px}
 @media (max-width:760px){.stage{aspect-ratio:auto;min-height:540px}.stage .info{grid-template-columns:1fr}.stage .ctrls{justify-content:flex-start}.stage .counter b{font-size:38px}}
 
@@ -287,11 +287,6 @@ summary:hover{color:var(--warn-ink)}
 .stats .tile-note{font-size:14.5px;color:var(--muted);margin:8px 0 0}
 .stats .src{font-size:13px;color:var(--muted);margin:12px 0 0;max-width:80ch}
 .stats .small{font-size:15px;color:var(--muted)}
-.cuts{margin-top:26px;padding:16px 20px;background:var(--surface);border-left:6px solid var(--yellow)}
-.cuts h4{font-size:18px;margin-bottom:8px}
-.cuts ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px;font-size:14px;color:var(--muted)}
-.cuts li strong{color:var(--text)}
-.cuts p{font-size:13px;color:var(--muted);margin:10px 0 0}
 .chart-box{background:var(--surface);padding:22px 22px 18px;margin-top:20px}
 .chart-box h4{font-size:24px;text-transform:uppercase}
 .chart-box .csub{font-size:14px;color:var(--muted);margin:2px 0 0}
@@ -465,11 +460,6 @@ select{font:inherit;font-size:15px;padding:9px 10px;border:2px solid var(--line)
 .cmpcard .body{padding:0 22px 22px;display:grid;gap:12px;font-size:15px}
 .cmpcard .body p{margin:0;max-width:none}
 .cmpcard .body b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-.case-ph{background:var(--surface);border:2px dashed var(--soft-line);padding:26px;display:flex;flex-direction:column;gap:10px}
-.case-ph h4{font-size:30px;text-transform:uppercase}
-.case-ph .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
-.case-ph .qs div{background:var(--surface-2);padding:14px;font-size:14.5px}
-.case-ph .qs b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn-ink);margin-bottom:4px}
 .seq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:q}
 .seq li{counter-increment:q;position:relative;padding:60px 18px 22px;background:var(--surface);border-right:1px solid var(--grid);border-top:6px solid var(--line)}
 .seq li:last-child{border-right:0}
@@ -509,9 +499,6 @@ select{font:inherit;font-size:15px;padding:9px 10px;border:2px solid var(--line)
 /* ---------- 11. ACERCA DE ---------- */
 .team{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .person{background:var(--surface);padding:0 0 16px;display:flex;flex-direction:column}
-.person .ph-img{aspect-ratio:1;background:var(--hero);position:relative;display:grid;place-items:center;color:var(--cream)}
-.person .ph-img .key{width:26px;opacity:.4}
-.person .ph-img span{position:absolute;left:10px;bottom:8px;font:600 10px "Public Sans",sans-serif;letter-spacing:.1em;color:var(--hero-muted)}
 .person b{padding:12px 14px 0;font:400 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .person span.r{padding:4px 14px 0;font-size:14px;color:var(--muted)}
 .qbox{background:var(--hero);color:var(--hero-text);padding:34px;margin-top:6px;position:relative;overflow:hidden}
@@ -525,9 +512,6 @@ select{font:inherit;font-size:15px;padding:9px 10px;border:2px solid var(--line)
 .lib li{margin:10px 0}
 .lib li em{color:var(--muted);font-style:normal}
 .lib a{font-weight:600;word-break:break-word}
-.credits{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.credits div{border-top:3px solid var(--line);padding-top:10px}
-.credits b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- 12. PIE ---------- */
 .social{margin-top:96px;background:var(--hero);color:var(--hero-text);padding:56px 0}
@@ -540,7 +524,6 @@ footer .wrap{padding-top:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-it
 footer p{margin:0;max-width:70ch}
 .tools{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
 .tools button{background:none;border:1px solid currentColor;color:inherit;padding:6px 12px;cursor:pointer}
-.tools button.ph-btn{border-color:var(--yellow);color:var(--yellow)}
 .totop{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;opacity:0;visibility:hidden;transition:.3s;background:var(--warn);border-color:var(--warn);color:#fff}
 .totop.on{opacity:1;visibility:visible}
 
@@ -677,7 +660,7 @@ dialog[open]{animation:pop .35s var(--ease)}
       <div class="pull">
         <small>Definición destacada</small>
         <q>Ocupar un inmueble ajeno o impedir que su dueño o poseedor lo use, mediante violencia, engaño, simulación de actos jurídicos o suplantación de identidad.</q>
-        <cite>Resumen del artículo 237 del Código Penal de la Ciudad de México. <a href="https://paot.org.mx/centro/leyes-normas-htmls/c-digo-penal-para-1.html" style="color:#fff">Consultar el texto</a>. <mark class="ph">[VERIFICAR redacción vigente tras la reforma del 21 de noviembre de 2025]</mark></cite>
+        <cite>Resumen del artículo 237 del Código Penal de la Ciudad de México. <a href="https://paot.org.mx/centro/leyes-normas-htmls/c-digo-penal-para-1.html" style="color:#fff">Consultar el texto</a>.</cite>
       </div>
       <div class="acc" id="acc-que-es">
         <details open>
@@ -693,7 +676,6 @@ dialog[open]{animation:pop .35s var(--ease)}
             <p><strong>Propiedad</strong> es el derecho sobre un bien: poder usarlo, disfrutarlo y disponer de él. Suele acreditarse con escrituras o un título.</p>
             <p><strong>Posesión</strong> es el control de hecho sobre la vivienda: quien vive en ella, la usa o la cuida, aunque no sea el dueño (por ejemplo, una persona que renta o un familiar que la habita).</p>
             <p>La protección contra el despojo alcanza a quienes tienen derecho a ocupar la vivienda, como un arrendatario. Incluso un propietario puede cometer despojo si recupera el inmueble por su cuenta y lesiona los derechos de quien lo ocupa legítimamente.</p>
-            <p><mark class="ph">[REVISIÓN JURÍDICA: confirmar redacción y artículos del Código Civil aplicables a propiedad y posesión]</mark></p>
           </div>
         </details>
         <details>
@@ -702,7 +684,7 @@ dialog[open]{animation:pop .35s var(--ease)}
             <p><strong>Despojo:</strong> quitar o impedir el uso de un inmueble por los medios que describe el Código Penal.</p>
             <p><strong>Fraude inmobiliario:</strong> engañar para obtener dinero o derechos sobre un inmueble, por ejemplo vender o rentar algo que no se puede vender o rentar. Puede ocurrir junto con un despojo o por separado.</p>
             <p><strong>Conflicto civil:</strong> una disputa entre particulares por rentas, herencias o por quién es dueño, que se resuelve ante un juez civil y no es, por sí misma, un delito.</p>
-            <p>No todos los conflictos relacionados con una vivienda son despojo: cada caso debe analizarse según sus circunstancias. <a href="#guia-es-o-no">Ver la guía «¿Es o no es despojo?»</a>. <mark class="ph">[PRECISAR clasificación jurídica con el equipo]</mark></p>
+            <p>No todos los conflictos relacionados con una vivienda son despojo: cada caso debe analizarse según sus circunstancias. <a href="#guia-es-o-no">Ver la guía «¿Es o no es despojo?»</a>.</p>
           </div>
         </details>
         <details>
@@ -733,10 +715,11 @@ dialog[open]{animation:pop .35s var(--ease)}
   <!-- 1.3 Casos emblemáticos (carrusel). Los datos de los casos están en el objeto CASES del script. -->
   <div class="sub" id="casos">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>1.3</span><h3>Casos emblemáticos</h3></div>
-    <p class="lead">Cinco casos ordenados cronológicamente. <span class="demo-flag">Datos de demostración</span> Todo lo que aparece entre corchetes <mark class="ph">[ASÍ]</mark> se sustituye por información verificada.</p>
+    <p class="lead">Cinco casos que ayudan a entender cómo se vive, se investiga y se discute el despojo de vivienda. Cada ficha reúne contexto, cronología, situación jurídica y fuentes.</p>
     <div class="stage" id="stage" role="region" aria-roledescription="carrusel" aria-label="Casos emblemáticos" tabindex="0">
       <div class="layer" aria-hidden="true"></div>
       <div class="layer" aria-hidden="true"></div>
+      <a class="img-credit" id="st-credit" href="#" target="_blank" rel="noopener" hidden></a>
       <div class="info">
         <div class="txt" id="stage-txt" aria-live="polite">
           <div class="counter"><b id="st-n">01</b> / <span id="st-t">05</span></div>
@@ -752,30 +735,21 @@ dialog[open]{animation:pop .35s var(--ease)}
       </div>
     </div>
     <div class="strip" id="strip" role="tablist" aria-label="Todos los casos"></div>
-    <p class="stage-hint">Haz clic en una miniatura, desliza la imagen principal o usa las flechas del teclado. Las fotografías son imágenes de demostración.</p>
+    <p class="stage-hint">Haz clic en una miniatura, desliza la imagen principal o usa las flechas del teclado. Las imágenes llevan un enlace a su fuente original.</p>
   </div>
 
   <!-- 1.4 ¿Cómo ocurre el despojo? -->
   <div class="sub" id="como">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>1.4</span><h3>¿Cómo ocurre el despojo?</h3></div>
-    <p class="lead">Modalidades identificadas en la investigación. Los ejemplos son ilustrativos y provienen de notas de prensa; las personas señaladas conservan la presunción de inocencia. <mark class="ph">[PRECISAR clasificación jurídica de cada modalidad]</mark></p>
+    <p class="lead">Modalidades identificadas en la investigación. Los ejemplos son ilustrativos, provienen de notas de prensa (con enlace); las personas señaladas conservan la presunción de inocencia.</p>
     <div class="mechs">
       <details class="mech">
         <summary><span>Fraude documental<small>Escrituras, contratos o sellos falsos para aparentar derechos.</small></span></summary>
         <div class="mech-body">
-          <div><b>Descripción</b><p>Alguien utiliza escrituras, contratos o identificaciones falsas para aparentar que tiene derechos sobre una propiedad.</p></div>
+          <div><b>Descripción</b><p>Alguien utiliza escrituras, contratos, identificaciones o sellos falsos para aparentar que tiene derechos sobre una propiedad.</p></div>
           <div><b>Cómo funciona</b><p>Los documentos se presentan o se usan para darle apariencia legal a una ocupación, venta o renta. Muchas veces se acompaña de cambio de cerraduras.</p></div>
-          <div><b>Ejemplo ilustrativo</b><p>Azcapotzalco, colonia Santa Catarina (septiembre de 2026): según Infobae, un grupo presuntamente intentó despojar a vecinos de dos departamentos con documentos y sellos falsos del INVI; fue detenido uno de los presuntos responsables.</p></div>
-          <div><b>Información jurídica</b><p>Puede relacionarse con la «simulación de actos jurídicos» del artículo 237 y con falsificación de documentos. <mark class="ph">[PRECISAR delito(s) aplicable(s)]</mark></p></div>
-        </div>
-      </details>
-      <details class="mech">
-        <summary><span>Suplantación de identidad<small>Hacerse pasar por el dueño para operar su propiedad.</small></span></summary>
-        <div class="mech-body">
-          <div><b>Descripción</b><p>Una persona se hace pasar por el propietario para realizar operaciones sobre el inmueble sin su consentimiento.</p></div>
-          <div><b>Cómo funciona</b><p>Se usan identificaciones o datos ajenos. Algunas personas se enteran de que su propiedad fue vendida cuando la operación ya ocurrió.</p></div>
-          <div><b>Ejemplo ilustrativo</b><p><mark class="ph">[EJEMPLO ILUSTRATIVO: caso documentado de suplantación de identidad]</mark></p></div>
-          <div><b>Información jurídica</b><p>La suplantación de identidad es uno de los medios que menciona el artículo 237. <mark class="ph">[PRECISAR]</mark></p></div>
+          <div><b>Ejemplo ilustrativo</b><p>Azcapotzalco, colonia Santa Catarina (septiembre de 2026): según Infobae, un grupo presuntamente intentó despojar a vecinos de dos departamentos con documentos y sellos falsos del INVI; fue detenido uno de los presuntos responsables. <a href="https://www.infobae.com/mexico/2026/09/13/con-sellos-falsos-del-invi-y-cambio-de-cerraduras-asi-despojaban-de-sus-departamentos-a-habitantes-de-la-alcaldia-azcapotzalco/" target="_blank" rel="noopener">Nota de Infobae</a></p></div>
+          <div><b>Información jurídica</b><p>Puede relacionarse con la «simulación de actos jurídicos» del artículo 237 y con falsificación de documentos.</p></div>
         </div>
       </details>
       <details class="mech">
@@ -783,8 +757,8 @@ dialog[open]{animation:pop .35s var(--ease)}
         <div class="mech-body">
           <div><b>Descripción</b><p>Personas ingresan a un inmueble sin autorización, cambian las cerraduras, sacan las pertenencias de quienes lo habitan o impiden que puedan regresar.</p></div>
           <div><b>Cómo funciona</b><p>Suele aprovechar ausencias breves de los dueños o inmuebles desocupados. A veces se hacen modificaciones rápidas para aparentar posesión.</p></div>
-          <div><b>Ejemplo ilustrativo</b><p>Tlalpan, San Miguel Xicalco (septiembre de 2026): según El Universal, un propietario encontró la chapa cambiada y a un hombre dentro; agentes de la SSC lo aprehendieron.</p></div>
-          <div><b>Información jurídica</b><p>Corresponde al caso típico del despojo, incluido el modo «furtivo» (a escondidas). Si el ocupante tenía permiso o contrato, puede ser un conflicto civil. <mark class="ph">[PRECISAR]</mark></p></div>
+          <div><b>Ejemplo ilustrativo</b><p>Tlalpan, San Miguel Xicalco (septiembre de 2026): según El Universal, un propietario encontró la chapa cambiada y a un hombre dentro; agentes de la SSC lo aprehendieron. <a href="https://www.eluniversal.com.mx/metropoli/detienen-a-hombre-por-presunto-intento-de-despojo-de-vivienda-en-tlalpan-habria-cambiado-las-cerraduras-sin-autorizacion-del-propietario/" target="_blank" rel="noopener">Nota de El Universal</a></p></div>
+          <div><b>Información jurídica</b><p>Corresponde al caso típico del despojo, incluido el modo «furtivo» (a escondidas). Si el ocupante tenía permiso o contrato, puede ser un conflicto civil.</p></div>
         </div>
       </details>
       <details class="mech">
@@ -792,8 +766,8 @@ dialog[open]{animation:pop .35s var(--ease)}
         <div class="mech-body">
           <div><b>Descripción</b><p>Se usa la fuerza, la amenaza o la presión de grupos para obligar a las personas a abandonar su vivienda.</p></div>
           <div><b>Cómo funciona</b><p>Un grupo llega al inmueble, amenaza a los residentes y los obliga a salir. A veces se presentan como parte de una organización.</p></div>
-          <div><b>Ejemplo ilustrativo</b><p>Centro, Cuauhtémoc (julio de 2025): según la Fiscalía, once hombres llegaron a un inmueble donde vivían siete familias y cuatro entraron y amenazaron a los residentes. En noviembre de 2026 se informó la detención de dos presuntos integrantes.</p></div>
-          <div><b>Información jurídica</b><p>La violencia moral es uno de los medios del artículo 237; las amenazas pueden constituir además otro delito. <mark class="ph">[PRECISAR]</mark></p></div>
+          <div><b>Ejemplo ilustrativo</b><p>Centro, Cuauhtémoc (julio de 2025): según la Fiscalía, once hombres llegaron a un inmueble donde vivían siete familias y cuatro entraron y amenazaron a los residentes. En noviembre de 2026 se informó la detención de dos presuntos integrantes. <a href="https://www.fgjcdmx.gob.mx/comunicacion/nota/CS2026-388" target="_blank" rel="noopener">Comunicado de la Fiscalía</a></p></div>
+          <div><b>Información jurídica</b><p>La violencia moral es uno de los medios del artículo 237; las amenazas pueden constituir además otro delito.</p></div>
         </div>
       </details>
       <details class="mech">
@@ -801,7 +775,7 @@ dialog[open]{animation:pop .35s var(--ease)}
         <div class="mech-body">
           <div><b>Descripción</b><p><strong>Juicios y procedimientos irregulares:</strong> documentos o testimonios presuntamente falsos para obtener resoluciones judiciales. <strong>Conflictos familiares y herencias:</strong> alguien ocupa la propiedad sin respetar a otros herederos. <strong>Propietarios e inquilinos:</strong> desacuerdos por renta o por la entrega del inmueble.</p></div>
           <div><b>Cómo funciona</b><p>En los juicios irregulares, la persona afectada puede enterarse cuando el procedimiento ya está avanzado. En herencias, se aprovecha una sucesión sin resolver.</p></div>
-          <div><b>Ejemplo ilustrativo</b><p>Miguel Hidalgo (2026): según El Universal, tres personas habrían vuelto a ocupar un departamento que la víctima había recuperado mediante un desalojo civil en 2018; la Fiscalía obtuvo órdenes de aprehensión.</p></div>
+          <div><b>Ejemplo ilustrativo</b><p>Miguel Hidalgo (2026): según El Universal, tres personas habrían vuelto a ocupar un departamento que la víctima había recuperado mediante un desalojo civil en 2018; la Fiscalía obtuvo órdenes de aprehensión. <a href="https://www.eluniversal.com.mx/metropoli/capturan-a-tres-personas-senaladas-de-despojo-en-la-alcaldia-miguel-hidalgo-a-una-le-fue-dictada-prision-preventiva/" target="_blank" rel="noopener">Nota de El Universal</a></p></div>
           <div><b>Información jurídica</b><p>Un conflicto de arrendamiento o de herencia no constituye automáticamente despojo. <a href="#guia-es-o-no">Ver «¿Es o no es despojo?»</a></p></div>
         </div>
       </details>
@@ -811,71 +785,11 @@ dialog[open]{animation:pop .35s var(--ease)}
   <!-- 1.5 Las historias detrás del despojo (galería audiovisual). Config en el objeto VIDEOS del script. -->
   <div class="sub" id="historias">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>1.5</span><h3>Las historias detrás del despojo</h3></div>
-    <p class="lead">Reportajes audiovisuales con quienes lo han vivido. <span class="demo-flag">Imágenes, duraciones y descripciones de demostración</span></p>
+    <p class="lead">Reportajes audiovisuales con quienes lo han vivido y con quienes lo conocen desde el derecho. Los testimonios se presentan de forma anónima.</p>
     <div class="featured" id="featured"></div>
     <div class="vrow" id="vrow"></div>
-    <p class="note" style="margin-top:20px">Cada tarjeta puede ligarse a YouTube (campo <code>youtube</code>) o a un archivo local (campo <code>file</code>) en el objeto <code>VIDEOS</code> del script. <mark class="ph">[CONFIRMAR consentimiento de las personas que aparecen antes de publicar sus nombres]</mark></p>
   </div>
 
-  <!-- 1.6 Artículos -->
-  <div class="sub" id="articulos">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>1.6</span><h3>Artículos</h3></div>
-    <div class="readings">
-      <details class="reading-card">
-        <summary>
-          <span class="reading-title">Cuando tu llave ya no abre: dos casos de despojo de vivienda en la CDMX</span>
-          <span class="reading-description">En Tlalpan, un propietario reportó que alguien había cambiado la cerradura de su casa. En Iztapalapa, una persona adulta mayor denunció que un grupo entró por la fuerza. Los dos casos muestran distintas formas de perder el acceso a una vivienda y dejan abierta la pregunta de cuándo se puede volver a casa.</span>
-          <span class="reading-action"><span>Leer artículo</span><span>Cerrar artículo</span></span>
-        </summary>
-        <div class="reading-body">
-          <p>Por: Ofelia Fernández Cueto</p>
-          <p>En un caso publicado en septiembre de 2026, un hombre intentó entrar a su domicilio en San Miguel Xicalco, Tlalpan, y descubrió que habían cambiado la cerradura. Según el relato que dio a la policía y que publicó <em>El Universal</em>, al entrar encontró a un desconocido. Los agentes detuvieron al hombre señalado y lo presentaron ante el Ministerio Público. <a href="https://www.eluniversal.com.mx/metropoli/detienen-a-hombre-por-presunto-intento-de-despojo-de-vivienda-en-tlalpan-habria-cambiado-las-cerraduras-sin-autorizacion-del-propietario/?outputType=amp">Fuente: El Universal</a></p>
-          <p>En Paseos Churubusco, Iztapalapa, los hechos se conocieron a partir de la denuncia de una persona adulta mayor. De acuerdo con la versión que recogió <em>El Universal</em> en noviembre de 2025, un grupo entró por la fuerza a su domicilio después de una disputa familiar. Las autoridades aseguraron la vivienda y la Fiscalía colocó sellos en los accesos. En ese momento, la devolución formal del inmueble seguía pendiente. <a href="https://www.eluniversal.com.mx/metropoli/recuperan-inmueble-en-la-alcaldia-iztapalapa-habian-despojado-a-un-adulto-mayor/">Fuente: El Universal</a></p>
-          <p>Los dos casos cuentan cómo intervinieron las autoridades. Lo que queda por saber es qué pasó con las personas durante ese tiempo. ¿Dónde se quedaron? ¿Pudieron recuperar sus pertenencias? ¿Quién les explicó qué iba a pasar con su casa?</p>
-          <p>En <em>Mi casa no es tu casa</em> queremos seguir esas preguntas. Una nota puede cerrar con una detención o con los sellos puestos en la puerta. Para quien vivía ahí, la pregunta más urgente puede ser otra: ¿cuándo voy a poder volver?</p>
-        </div>
-      </details>
-      <details class="reading-card">
-        <summary>
-          <span class="reading-title">¿Qué se pierde cuando ya no puedes volver a casa?</span>
-          <span class="reading-description">En Mi casa no es tu casa, las notas periodísticas, los estudios académicos y los comunicados oficiales nos ayudaron a preparar entrevistas sobre lo que cambia en la vida de una persona después de perder el acceso a su vivienda.</span>
-          <span class="reading-action"><span>Leer artículo</span><span>Cerrar artículo</span></span>
-        </summary>
-        <div class="reading-body">
-          <p>Pensemos en lo que implica pasar una noche fuera de casa sin haberlo planeado. Hay que encontrar dónde dormir, avisarle a la familia y resolver qué hacer si quedaron adentro documentos, ropa o medicinas. Si la situación se alarga, también cambian los traslados, las rutinas y las personas a quienes se puede pedir ayuda. Esas son algunas de las experiencias que queremos conocer en las entrevistas del proyecto.</p>
-          <p>Una de las lecturas que nos ayudó a plantear estas preguntas fue <em>Soñar con quedarse</em>, de Jess Linz y Paula Soto Villagrán. El estudio recoge experiencias de mujeres que vivieron desalojos forzados en la Ciudad de México. Sus testimonios muestran que mudarse a la periferia puede cambiar la manera de moverse por la ciudad y la sensación de seguridad. Aunque el estudio se centra en desalojos, nos ayuda a preguntar por lo que ocurre en la vida cotidiana cuando alguien pierde su hogar. <a href="https://www.scielo.cl/scielo.php?pid=S0718-83582022000100010&amp;script=sci_arttext">Fuente: Revista INVI</a></p>
-          <p>Las noticias nos dieron un punto de partida para reconstruir los hechos: cómo se enteró la persona, a quién llamó y qué ocurrió cuando denunció. Los comunicados oficiales nos llevaron a preguntar por el seguimiento. Cuando una autoridad anuncia que recuperó un inmueble, queremos saber qué significó eso para la persona afectada: si pudo volver, cuánto tiempo pasó y qué información recibió durante la espera. <a href="https://www.jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/recupera-gobierno-capitalino-9-inmuebles-gracias-la-labor-del-gabinete-contra-despojos">Fuente: Jefatura de Gobierno de la CDMX</a></p>
-          <p>También queremos dejar espacio para que cada persona empiece por lo que le importa contar. Puede ser el momento en que se dio cuenta de que ya no podía entrar, la llamada que hizo para pedir ayuda o lo que más extraña de vivir ahí. Una de las preguntas que queremos hacer es sencilla: <strong>¿qué era lo que hacía que ese lugar se sintiera como tu casa?</strong></p>
-        </div>
-      </details>
-      <details class="reading-card" id="art-maricarmen">
-        <summary>
-          <span class="reading-title">¿Qué pasó en España?</span>
-          <span class="reading-description">Maricarmen: 71 años en una casa y un desalojo que provocó protestas en España</span>
-          <span class="reading-action"><span>Leer artículo</span><span>Cerrar artículo</span></span>
-        </summary>
-        <div class="reading-body">
-          <p>Por: Carlota Pacheco Kiewek</p>
-          <p>Durante 71 años, Maricarmen Abascal vivió en el mismo departamento, ubicado en el barrio de Retiro, en Madrid. Llegó a los 17 años junto con sus padres y ahí construyó gran parte de su vida. Sin embargo, el 23 de septiembre de 2026, a sus 87 años, tuvo que abandonar su hogar en una camilla, mientras cientos de personas se reunían afuera para intentar detener el desalojo. Su historia provocó protestas en distintas partes de España y volvió a poner sobre la mesa el problema del acceso a la vivienda y la situación de las personas mayores frente a este tipo de conflictos.</p>
-          <p>El origen del problema se remonta a 1956, cuando su padre firmó el contrato de alquiler del departamento. En aquella época existía en España un régimen conocido como renta antigua, que permitía mantener contratos de larga duración con precios por debajo del mercado. Tras la muerte de su padre, el contrato pasó a su madre y, cuando ella falleció en 2005, Maricarmen continuó viviendo ahí. Durante años pagó alrededor de 500 euros mensuales, incluidos algunos gastos.</p>
-          <p>El conflicto comenzó en 2018, cuando la empresa inmobiliaria Urbagestión compró el departamento por aproximadamente 240 mil euros. La compañía argumentó que Maricarmen ya no tenía derecho a conservar el contrato, porque este había pasado de su padre a su madre y después a ella. La legislación española establece límites para transmitir los contratos de renta antigua entre familiares y contempla algunas excepciones, entre ellas ciertos casos de personas mayores de 65 años con una discapacidad oficialmente reconocida. Maricarmen tenía reconocida una discapacidad del 50%, por debajo del porcentaje requerido para acogerse a esa excepción.</p>
-          <p>Aunque ella continuó pagando la renta, la empresa inició un procedimiento judicial para recuperar el inmueble. En 2022, la Audiencia Provincial de Madrid resolvió que la segunda transmisión del contrato no estaba permitida. Maricarmen intentó recurrir la decisión ante el Tribunal Supremo, pero su recurso no fue admitido. La inmobiliaria llegó a ofrecerle un nuevo contrato por alrededor de 1,600 euros al mes, una cantidad que superaba su pensión, de aproximadamente 1,400 euros.</p>
-          <p>Después de varios intentos de desalojo que se habían pospuesto por las movilizaciones de vecinos y organizaciones, la orden finalmente se ejecutó el 23 de septiembre de 2026. Desde la noche anterior, cientos de personas se habían reunido frente al edificio, convocadas por el Sindicato de Inquilinas de Madrid, para intentar impedir que Maricarmen fuera expulsada de la vivienda en la que había vivido durante siete décadas. Ese día salió del departamento en una camilla y fue trasladada al Hospital Gregorio Marañón.</p>
-          <p>La noticia generó una fuerte reacción pública. Distintas personas y organizaciones comenzaron a buscar alternativas para que pudiera recuperar su hogar, e incluso hubo quien se ofreció a cubrir el costo de un nuevo alquiler. También intervinieron el Ministerio de Vivienda y el Ayuntamiento de Madrid. Su caso se convirtió en parte de una discusión más amplia sobre la crisis de vivienda en España, donde los precios de compra y alquiler han aumentado considerablemente. De acuerdo con un análisis publicado por El País, entre 2015 y 2025 el precio de compra de vivienda subió un 80% y el de los alquileres un 87%, mientras que la renta por persona aumentó alrededor de un 50%.</p>
-          <p>El 28 de septiembre se alcanzó un acuerdo entre la inmobiliaria, la representación legal de Maricarmen, el Sindicato de Inquilinas y el Ayuntamiento de Madrid. La empresa aceptó permitirle regresar mediante un contrato de ocho años, con una renta similar a la que pagaba anteriormente. El 2 de octubre recibió las llaves de su departamento. Sin embargo, nunca pudo volver a vivir ahí: cinco días después, el 7 de octubre, falleció en el Hospital Gregorio Marañón, donde permanecía desde el día del desalojo.</p>
-          <p>La historia de Maricarmen dejó preguntas sobre la protección de las personas mayores, los derechos de quienes llevan décadas habitando una vivienda y las consecuencias que puede tener un conflicto inmobiliario en la vida de una persona. Después de 71 años en el mismo lugar, recuperó las llaves de su casa, pero murió antes de poder regresar. Su caso se convirtió en un símbolo de las dificultades que enfrentan muchas personas para conservar un hogar en un mercado de vivienda cada vez más complicado.</p>
-        </div>
-      </details>
-    </div>
-  </div>
-
-  <!-- 1.7 Noticias (se generan desde el arreglo NEWS del script) -->
-  <div class="sub" id="noticias">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>1.7</span><h3>Últimas noticias</h3></div>
-    <p class="lead">Registro de notas de prensa y comunicados sobre despojo en la Ciudad de México. Las personas señaladas conservan la presunción de inocencia.</p>
-    <div class="filters" id="news-filters" role="group" aria-label="Filtrar noticias"></div>
-    <div class="readings" id="news-list"></div>
-  </div>
 </div>
 </section>
 
@@ -897,63 +811,37 @@ dialog[open]{animation:pop .35s var(--ease)}
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>2.1</span><h3>El panorama</h3></div>
     <p class="lead" style="max-width:68ch">Despojo es cuando alguien ocupa o se apropia de una casa, un departamento, un terreno o un local sin permiso de quien lo posee, o lo consigue con engaños, amenazas o violencia. Esta es una explicación sencilla; la definición legal está en el código penal de la Ciudad.</p>
     <div style="margin-top:34px">
-      <div class="hero-num" id="hero-total" aria-label="3,222 carpetas">3,222</div>
-      <p class="hero-cap">carpetas de investigación por despojo abiertas de enero a octubre de 2026</p>
+      <div class="hero-num" id="hero-total" aria-label="3,222 carpetas por despojo, enero a octubre de 2026">3,222</div>
+      <p class="hero-cap">carpetas de investigación por despojo en la Ciudad de México, de enero a octubre de 2026, según la serie del Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP)</p>
       <p class="small" style="margin-top:12px;max-width:68ch">Una <strong>carpeta de investigación</strong> es el expediente que abre la Fiscalía General de Justicia de la Ciudad de México (FGJCDMX) cuando alguien denuncia un posible delito. Abrirla no significa que el delito esté comprobado.</p>
-      <p class="src"><span class="chip">Fuente</span> Tabla del equipo de información, que coincide con las cifras del Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP) publicadas por El Universal. Las cifras pueden actualizarse. <mark class="ph">[COTEJAR enero: el equipo tiene 267 y la Fiscalía reporta 279]</mark></p>
     </div>
     <div class="tiles">
       <div class="tile">
         <div class="tile-num" id="perday">≈ 11</div>
         <div class="tile-lbl">carpetas por día, en promedio</div>
         <p class="tile-note">Es un promedio, no un reloj: 3,222 carpetas entre 304 días (del 1 de enero al 31 de octubre de 2026), en una ciudad de 9.2 millones de habitantes.</p>
-        <p class="src"><span class="chip">Cálculo propio</span></p>
       </div>
       <div class="tile">
         <div class="tile-num">25,018</div>
         <div class="tile-lbl">carpetas de enero de 2020 a abril de 2026</div>
         <p class="tile-note">Cifra publicada por Animal Político con base en respuestas de transparencia de la Fiscalía.</p>
-        <p class="src"><span class="chip">Fuente periodística</span></p>
       </div>
-    </div>
-    <div class="cuts">
-      <h4>Qué periodo cubre cada cifra</h4>
-      <ul>
-        <li><strong>Total del año:</strong> enero a octubre de 2026</li>
-        <li><strong>¿Ha cambiado?:</strong> años completos de 2019 a 2025, y 2025 contra 2026 en cuatro cortes</li>
-        <li><strong>Por alcaldía:</strong> enero a junio de 2026 (el último corte por alcaldía disponible)</li>
-        <li><strong>Revisión de asuntos:</strong> Gabinete, de junio de 2025 a julio de 2026; Fiscalía, del 5 de agosto al 31 de octubre de 2026</li>
-      </ul>
-      <p>Los cortes no coinciden entre sí porque cada fuente publica con fechas distintas. Por eso no sumamos ni comparamos cifras de bloques diferentes.</p>
     </div>
   </div>
 
   <!-- 2.2 ¿Ha cambiado? -->
   <div class="sub" id="cambiado">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>2.2</span><h3>¿Ha cambiado?</h3></div>
-    <p class="small" style="max-width:70ch">Dos formas de verlo: el total de cada año completo y la comparación de 2026 contra el mismo periodo de 2025. Las columnas rayadas son <strong>estimaciones</strong>, no cifras publicadas.</p>
+    <p class="small" style="max-width:70ch">El total de carpetas de cada año completo con cifra publicada. Para 2022 no hay un total anual publicado por separado, por eso aparece sin columna.</p>
 
     <div class="chart-box">
       <h4>Comparación anual, 2019–2025</h4>
       <p class="csub">Carpetas de investigación por despojo abiertas en cada año completo</p>
       <div class="mchart" id="chart-anual" role="group" aria-label="Carpetas por despojo por año, 2019 a 2025"></div>
-      <div class="legend"><span><i class="sw"></i>Cifra publicada</span><span><i class="sw hot"></i>Año más reciente</span><span><i class="sw est"></i>Estimado</span></div>
+      <div class="legend"><span><i class="sw"></i>Cifra publicada</span><span><i class="sw hot"></i>Año más reciente</span></div>
       <p class="callout" id="anual-callout"></p>
-      <p class="src"><span class="chip">Fuentes</span> FGJCDMX y SESNSP, reportados por Excélsior (2022), La Jornada (2025) y El Universal (2026); 2022 estimado por el equipo. Detalle en «Fuentes y estado de verificación».</p>
       <details class="mini"><summary>Ver los datos en tabla</summary>
         <div class="tbl"><table id="anual-table"><thead><tr><th>Año</th><th class="n">Carpetas</th><th>Tipo de cifra</th></tr></thead><tbody></tbody></table></div>
-      </details>
-    </div>
-
-    <div class="chart-box">
-      <h4>2026 contra el mismo periodo de 2025</h4>
-      <p class="csub">Carpetas abiertas de enero al mes indicado</p>
-      <div class="legend" style="margin-top:12px"><span><i class="sw s1"></i>2025</span><span><i class="sw hot"></i>2026</span><span><i class="sw est"></i>Estimado</span></div>
-      <div class="mchart" id="chart-comp" role="group" aria-label="Carpetas por despojo en 2025 y 2026, mismos periodos"></div>
-      <p class="callout" id="comp-callout"></p>
-      <p class="src"><span class="chip">Fuentes</span> SESNSP citado por El Universal (2025: enero–junio, enero–julio y enero–septiembre); tabla del equipo (2026). Enero–octubre de 2025 es estimado.</p>
-      <details class="mini"><summary>Ver los datos en tabla</summary>
-        <div class="tbl"><table id="comp-table"><thead><tr><th>Periodo</th><th class="n">2025</th><th class="n">2026</th><th class="n">Diferencia</th></tr></thead><tbody></tbody></table></div>
       </details>
     </div>
 
@@ -963,19 +851,9 @@ dialog[open]{animation:pop .35s var(--ease)}
       <ul>
         <li><strong>Nueva metodología estadística.</strong> Desde enero de 2026 el SESNSP usa un nuevo sistema, el Registro Nacional de Incidencia Delictiva (RNID), que cambia cómo se registran y clasifican los delitos para fines estadísticos.</li>
         <li><strong>Reclasificación de carpetas.</strong> Una carpeta se abre con una clasificación inicial y esa clasificación puede cambiar durante la investigación. Un asunto abierto como despojo puede terminar como fraude o conflicto civil, y viceversa.</li>
-        <li><strong>Reforma penal local.</strong> El 21 de noviembre de 2025 se publicó una reforma al Código Penal de la Ciudad que aumentó las penas del despojo. <mark class="ph">[CONFIRMAR con el equipo si también cambió qué conductas se registran como despojo y desde cuándo]</mark></li>
+        <li><strong>Reforma penal local.</strong> El 21 de noviembre de 2025 se publicó una reforma al Código Penal de la Ciudad que aumentó las penas del despojo.</li>
       </ul>
       <p style="font-size:14px;color:var(--muted);margin:10px 0 0;max-width:none">Por eso las diferencias entre años son aproximadas y no permiten afirmar por sí solas que el despojo haya aumentado o disminuido.</p>
-    </div>
-
-    <div class="notebox">
-      <h4>Qué no tenemos con precisión (y cómo lo resolvimos)</h4>
-      <ul>
-        <li><strong>El total de 2022 no está publicado por separado.</strong> Lo estimamos en unas 4,040: son los 25,018 de enero de 2020 a abril de 2026, menos los demás años y los primeros cuatro meses de 2026. Es coherente con el dato de que de enero a octubre de 2022 hubo 3,371 carpetas. <mark class="ph">[REEMPLAZAR con cifra oficial]</mark></li>
-        <li><strong>Enero a octubre de 2025 tampoco está publicado.</strong> Lo estimamos en unas 3,200: lo que se sabe de enero a septiembre (2,896), más un tercio de lo que quedó de octubre a diciembre. Por eso la diferencia de ese corte contra 2026 (cerca de 1%) es aproximada y no permite afirmar si subió o bajó. <mark class="ph">[REEMPLAZAR con cifra oficial]</mark></li>
-        <li><strong>Cifras de años distintos salen de reportes de momentos distintos,</strong> y la Fiscalía puede actualizar sus registros. Otra serie periodística da cifras más altas para 2020–2023, pero no cuadra con el total oficial de 25,018, así que no la usamos.</li>
-        <li><strong>No hay cifras mensuales publicadas de 2025,</strong> por lo que no se puede comparar mes contra mes.</li>
-      </ul>
     </div>
   </div>
 
@@ -984,8 +862,8 @@ dialog[open]{animation:pop .35s var(--ease)}
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>2.3</span><h3>Denuncia no es igual a despojo</h3></div>
     <p class="small" style="max-width:70ch">Una carpeta se abre con una clasificación inicial del delito, y esa clasificación puede cambiar cuando se investiga. Muchos asuntos que llegan como «despojo» resultan ser otra cosa: un conflicto civil, un fraude, un problema de herencia o de renta. También puede pasar al revés: un despojo real puede quedar registrado bajo otro delito y no aparecer en estas cifras.</p>
     <div class="chart-box">
-      <h4>Qué parte se confirmó como despojo</h4>
-      <p class="csub">Dos revisiones oficiales recientes</p>
+      <h4>Dos revisiones oficiales, dos universos distintos</h4>
+      <p class="csub">Cada medidor se lee por separado: no son etapas de un mismo proceso ni porcentajes comparables entre sí</p>
       <div class="meters">
         <div class="meter" role="img" aria-label="Gabinete contra los Despojos: 388 de 1,032 asuntos fueron considerados posibles despojos, 37.6 por ciento">
           <div class="m-head"><span><strong>Gabinete contra los Despojos</strong> (junio de 2025 a julio de 2026): 388 de 1,032 asuntos recibidos se consideraron posibles despojos</span><b>37.6%</b></div>
@@ -999,25 +877,8 @@ dialog[open]{animation:pop .35s var(--ease)}
         </div>
       </div>
       <div class="legend"><span><i class="sw hot"></i>Confirmados o posibles despojos</span><span><i class="sw" style="background:var(--track)"></i>Resto</span></div>
-      <p class="small" style="margin-top:12px">Son universos distintos (asuntos que llegan al Gabinete y carpetas de la Fiscalía), así que no se pueden sumar. Y que un asunto no sea despojo no significa que no haya afectación para las personas: puede tener otras vías, como un juicio civil.</p>
-      <p class="src"><span class="chip">Fuentes</span> Conferencia del 5 de agosto de 2026 (Gabinete) e informe de la Fiscalía del 9 de noviembre de 2026, reportados por varios medios. <mark class="ph">[CONSEGUIR documentos oficiales]</mark></p>
-    </div>
-
-    <div class="chart-box" id="que-es-no-es">
-      <h4>Qué es y qué no es despojo</h4>
-      <p class="csub">Explicación general, no asesoría legal: cada caso depende de los hechos y de lo que determine la autoridad.</p>
-      <div class="tbl" style="margin-top:14px"><table class="stack truth">
-        <thead><tr><th>Situación</th><th>¿Es despojo?</th><th>Qué suele pasar</th></tr></thead>
-        <tbody>
-          <tr><td data-label="Situación">Alguien ocupa una casa o un terreno ajeno con violencia, amenazas, engaños o a escondidas.</td><td data-label="¿Es despojo?"><span class="yes">Sí, es el caso típico.</span></td><td data-label="Qué suele pasar">Se denuncia como despojo y se investiga.</td></tr>
-          <tr><td data-label="Situación">Alguien usa escrituras o firmas falsas para quedarse con un inmueble.</td><td data-label="¿Es despojo?"><span class="mid">Puede serlo.</span></td><td data-label="Qué suele pasar">Puede haber a la vez despojo, fraude o falsificación de documentos, y la carpeta puede cambiar de clasificación.</td></tr>
-          <tr><td data-label="Situación">Un familiar que vive en la casa se niega a salir, o la vende sin permiso.</td><td data-label="¿Es despojo?"><span class="mid">Depende.</span></td><td data-label="Qué suele pasar">Puede ser despojo, abuso de confianza o un conflicto familiar o de herencia. Organizaciones civiles han reportado despojos a personas mayores donde los responsables son familiares.</td></tr>
-          <tr><td data-label="Situación">Un inquilino deja de pagar o no entrega el inmueble al terminar el contrato.</td><td data-label="¿Es despojo?"><span class="no">Normalmente no.</span></td><td data-label="Qué suele pasar">Es un conflicto civil de arrendamiento, que se resuelve ante un juez civil.</td></tr>
-          <tr><td data-label="Situación">Un juez ordena un desalojo después de un juicio y se ejecuta conforme a su resolución.</td><td data-label="¿Es despojo?"><span class="no">No.</span></td><td data-label="Qué suele pasar">Es el cumplimiento de una resolución judicial. Si alguien desaloja por su cuenta, sin orden, sí podría ser despojo.</td></tr>
-          <tr><td data-label="Situación">Herederos o copropietarios discuten quién es dueño o quién puede usar el inmueble.</td><td data-label="¿Es despojo?"><span class="no">Normalmente no.</span></td><td data-label="Qué suele pasar">Es un conflicto civil (sucesión o copropiedad).</td></tr>
-          <tr><td data-label="Situación">Un grupo ocupa un predio o un edificio (a veces llamado «invasión»).</td><td data-label="¿Es despojo?"><span class="mid">Suele denunciarse como despojo.</span></td><td data-label="Qué suele pasar">Se investiga como tal; la autoridad confirma después si lo es.</td></tr>
-        </tbody>
-      </table></div>
+      <p class="small" style="margin-top:12px">Los asuntos que llegan al Gabinete y las carpetas de la Fiscalía son universos distintos: no se suman ni se comparan sus porcentajes. Y que un asunto no sea despojo no significa que no haya afectación para las personas: puede tener otras vías, como un juicio civil.</p>
+      <p class="src"><span class="chip">Fuentes</span> Conferencia del 5 de agosto de 2026 (Gabinete) e informe de la Fiscalía del 9 de noviembre de 2026, reportados por varios medios.</p>
     </div>
   </div>
 
@@ -1029,7 +890,7 @@ dialog[open]{animation:pop .35s var(--ease)}
       <h4>Antes de comparar alcaldías</h4>
       <ul>
         <li><strong>Más carpetas no significa más riesgo.</strong> Significa dónde se registra más. Puede reflejar más denuncias, más viviendas o más movimiento inmobiliario, y no sabemos cuál pesa más.</li>
-        <li><strong>El despojo afecta inmuebles, no personas.</strong> La tasa por habitante es una aproximación; una tasa por vivienda sería más justa y está pendiente de calcular.</li>
+        <li><strong>El despojo afecta inmuebles, no personas.</strong> La tasa por habitante es una aproximación; una tasa por vivienda sería más justa, pero aquí no se calcula.</li>
         <li><strong>La población es del Censo 2020,</strong> con seis años de antigüedad. Esta información llega a junio de 2026; las gráficas anteriores, a octubre. No son comparables entre sí.</li>
       </ul>
     </div>
@@ -1074,27 +935,11 @@ dialog[open]{animation:pop .35s var(--ease)}
   <div class="sub" id="no-muestran">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>2.5</span><h3>Lo que las cifras no muestran</h3></div>
     <div class="cards">
-      <div class="card"><h4>Subregistro</h4><p>Solo vemos lo que se denuncia. No se conoce qué proporción de los despojos llega a la Fiscalía. Para todos los delitos juntos, el INEGI (2024), citado en un documento del Gobierno de la Ciudad, estima que 93% no se denuncia o no llega a carpeta; esa cifra no es específica de despojo. <mark class="ph">[COTEJAR con la encuesta de victimización del INEGI]</mark></p></div>
+      <div class="card"><h4>Subregistro</h4><p>Solo vemos lo que se denuncia. No se conoce qué proporción de los despojos llega a la Fiscalía. Para todos los delitos juntos, el INEGI (2024), citado en un documento del Gobierno de la Ciudad, estima que 93% no se denuncia o no llega a carpeta; esa cifra no es específica de despojo.</p></div>
       <div class="card"><h4>Limitaciones estadísticas</h4><p>Las cifras históricas pueden cambiar porque la Fiscalía actualiza sus registros, y los reportes de distintos años no siempre se hicieron en la misma fecha. En 2026 cambió además la metodología del SESNSP (RNID). Mismo lugar no es misma causa: que haya más carpetas en una zona no demuestra por sí solo qué las provoca.</p></div>
       <div class="card"><h4>Denuncias, carpetas y sentencias</h4><p>Una <strong>denuncia</strong> es el aviso de una persona; una <strong>carpeta de investigación</strong> es el expediente que se abre y puede cambiar de clasificación; una <strong>sentencia</strong> es la decisión final de un juez. Llegar a un juez («judicializar») tampoco significa que haya sentencia. Estas cifras cuentan carpetas, no sentencias ni viviendas recuperadas.</p></div>
-      <div class="card"><h4>Alcances de la investigación</h4><p>No mezclamos fuentes ni periodos: cada cifra va con su fuente y su fecha de corte, y no se suman ni se comparan datos de universos distintos. Esta investigación no calcula cuántos despojos ocurren realmente; busca entender los casos y lo que dicen las cifras públicas. <mark class="ph">[AJUSTAR alcances con el equipo]</mark></p></div>
+      <div class="card"><h4>Alcances de la investigación</h4><p>No mezclamos fuentes ni periodos: cada cifra va con su fuente y su fecha de corte, y no se suman ni se comparan datos de universos distintos. Esta investigación no calcula cuántos despojos ocurren realmente; busca entender los casos y lo que dicen las cifras públicas.</p></div>
     </div>
-    <details class="mini" style="margin-top:22px"><summary>Fuentes y estado de verificación</summary>
-      <div class="tbl"><table class="wide">
-        <thead><tr><th>Dato</th><th>Fuente</th><th>Estado</th></tr></thead>
-        <tbody>
-          <tr><td>3,222 carpetas, enero–octubre 2026</td><td>Tabla del equipo de información; coincide con SESNSP publicado por El Universal (enero–junio 1,966; enero–julio 2,323)</td><td><strong>Parcial.</strong> La Fiscalía reporta 279 en enero (la tabla trae 267). Falta cotejar contra el original.</td></tr>
-          <tr><td>Totales anuales 2019–2025 (2022 estimado)</td><td>Excélsior (nov. 2022), La Jornada (feb. 2025), corte anual SESNSP y Plan de Política Criminal 2026 (El Universal)</td><td><strong>Parcial.</strong> Varias notas coinciden; no se abrieron los documentos originales. 2022 es <strong>estimado</strong>.</td></tr>
-          <tr><td>2025: enero–junio 1,901; enero–julio 2,277; enero–septiembre 2,896</td><td>El Universal, con datos del SESNSP</td><td><strong>Parcial.</strong> Enero–octubre de 2025 es <strong>estimado</strong>.</td></tr>
-          <tr><td>25,018 carpetas (enero 2020–abril 2026)</td><td>Animal Político, 17 de junio de 2026, con respuestas de transparencia de la FGJCDMX</td><td><strong>Pendiente.</strong> Recuperar folios y respuestas originales.</td></tr>
-          <tr><td>Carpetas por alcaldía, enero–junio 2026</td><td>SESNSP citado por El Universal</td><td><strong>Parcial.</strong> Las 16 suman 1,963; con 3 sin alcaldía, 1,966.</td></tr>
-          <tr><td>Población por alcaldía</td><td>INEGI, Censo de Población y Vivienda 2020</td><td><strong>Parcial.</strong> Suman 9,209,944 (total oficial); 10 de 16 confirmadas individualmente.</td></tr>
-          <tr><td>388 de 1,032 asuntos del Gabinete; 258 de 819 carpetas de la Fiscalía</td><td>Conferencia del 5 de agosto e informe del 9 de noviembre de 2026, reportados por varios medios</td><td><strong>Parcial.</strong> Pendiente conseguir los documentos oficiales.</td></tr>
-          <tr><td>93% de los delitos no se denuncia (todos los delitos)</td><td>INEGI (2024), citado en un documento del Gobierno de la CDMX</td><td><strong>Pendiente.</strong> No es específica de despojo.</td></tr>
-        </tbody>
-      </table></div>
-      <p class="small" style="margin:0 0 12px"><strong>Revisadas y no usadas:</strong> una serie de El Sol de México con totales más altos para 2020–2023 (no cuadra con 25,018); 2,676 carpetas en 2025 en Excélsior, sin periodo claro; un acumulado de 39,436 carpetas de 2016 a junio de 2026 que no cuadra con otros documentos; y porcentajes del Consejo Ciudadano sobre personas mayores, por no conocerse la muestra.</p>
-    </details>
   </div>
   <div class="dz-tip" role="tooltip" hidden><div class="dz-tip-v"></div><div class="dz-tip-l"></div><div class="dz-tip-s" hidden></div></div>
 </div>
@@ -1115,14 +960,13 @@ dialog[open]{animation:pop .35s var(--ease)}
   <!-- 3.1 ¿Quién te protege? -->
   <div class="sub" id="quien-protege">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.1</span><h3>¿Quién te protege?</h3></div>
-    <p class="lead">Instituciones que intervienen. <mark class="ph">[VERIFICAR atribuciones y datos de contacto antes de publicar]</mark></p>
+    <p class="lead">Instituciones que intervienen.</p>
     <div class="cards">
       <article class="card inst"><span class="tag">Investiga</span><h4>Fiscalía General de Justicia de la CDMX</h4><p>Recibe denuncias, abre carpetas de investigación y puede solicitar el aseguramiento de un inmueble mientras investiga.</p><dl><dt>Teléfono</dt><dd>55 5200 9000 (orientación legal y atención ciudadana, 24 horas)</dd></dl></article>
       <article class="card inst"><span class="tag">Especializada</span><h4>FIDAMPU</h4><p>Fiscalía de Investigación de Delitos Ambientales y en Materia de Protección Urbana, especializada en asuntos de despojo en la Ciudad de México.</p><dl><dt>Teléfono</dt><dd>55 5346 8632</dd></dl></article>
       <article class="card inst"><span class="tag">Coordina</span><h4>Gabinete contra el Despojo</h4><p>Gabinete de Prevención y Atención al Delito de Despojo del Gobierno de la Ciudad: coordina acciones entre distintas dependencias para atender estos casos y orienta a las personas afectadas.</p><dl><dt>Teléfono</dt><dd>55 5345 8120</dd></dl></article>
       <article class="card inst"><span class="tag">Emergencias</span><h4>Policía de la Ciudad (SSC)</h4><p>La Secretaría de Seguridad Ciudadana atiende los reportes de emergencia y realiza operativos; en varios casos reportados por la prensa, sus agentes detuvieron a presuntos responsables tras una llamada al 911.</p><dl><dt>Teléfono</dt><dd>911</dd></dl></article>
-      <article class="card inst"><span class="tag">Resuelve</span><h4>Poder Judicial de la CDMX</h4><p>Los jueces deciden en los casos que llegan a juicio: en lo penal, por ejemplo, un juez revisa las solicitudes de la Fiscalía; en lo civil, resuelve conflictos de renta, herencia o propiedad. <mark class="ph">[VERIFICAR atribuciones]</mark></p><dl><dt>Contacto</dt><dd><mark class="ph">[DATO PENDIENTE]</mark></dd></dl></article>
-      <article class="card inst"><span class="tag">Asesoría</span><h4>Asesoría jurídica y registros públicos</h4><p><mark class="ph">[NOMBRE DE LA INSTITUCIÓN: asesoría jurídica gratuita / Registro Público de la Propiedad]</mark> <mark class="ph">[DESCRIPCIÓN Y ATRIBUCIONES]</mark></p><dl><dt>Contacto</dt><dd><mark class="ph">[DATO PENDIENTE]</mark></dd></dl></article>
+      <article class="card inst"><span class="tag">Resuelve</span><h4>Poder Judicial de la CDMX</h4><p>Los jueces deciden en los casos que llegan a juicio: en lo penal, por ejemplo, un juez revisa las solicitudes de la Fiscalía; en lo civil, resuelve conflictos de renta, herencia o propiedad.</p></article>
       <article class="card inst"><span class="tag">Legisla</span><h4>Congreso de la Ciudad de México</h4><p>Discute y aprueba las leyes locales. En septiembre de 2026 se presentó una iniciativa para agilizar la devolución de inmuebles a víctimas de despojo.</p><dl><dt>Más información</dt><dd><a href="https://www.congresocdmx.gob.mx/comsoc-buscan-agilizar-devolucion-inmuebles-victimas-despojo-7894-1.html">Comunicado</a></dd></dl></article>
     </div>
   </div>
@@ -1130,25 +974,18 @@ dialog[open]{animation:pop .35s var(--ease)}
   <!-- 3.2 ¿Qué sucede cuando denuncias? (diagrama interactivo; datos en FLOW) -->
   <div class="sub" id="que-sucede">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.2</span><h3>¿Qué sucede cuando denuncias?</h3></div>
-    <p class="lead">Etapas generales del procedimiento. Selecciona cada etapa para ver quién interviene y qué puedes hacer. Es un esquema simplificado; cada caso es distinto. <mark class="ph">[VALIDAR con especialista en derecho procesal penal]</mark></p>
+    <p class="lead">Etapas generales del procedimiento. Selecciona cada etapa para ver quién interviene y qué puedes hacer. Es un esquema simplificado; cada caso es distinto.</p>
     <div class="flow">
       <ol class="steps" id="flow-steps" role="tablist" aria-label="Etapas del procedimiento"></ol>
       <div class="flowpanel" id="flow-panel" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
 
-  <!-- 3.3 La voz de las autoridades -->
+  <!-- 3.3 La voz de un abogado (una sola voz; el video es el reportaje «r4» del script) -->
   <div class="sub" id="voz">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.3</span><h3>La voz de las autoridades</h3></div>
-    <p class="lead">Entrevistas, citas destacadas y explicaciones institucionales. <span class="demo-flag">Contenido de demostración</span></p>
-    <div class="voices">
-      <div class="featured" id="auth-videos" style="grid-template-columns:1fr"></div>
-      <div>
-        <figure class="quote" style="margin:0 0 16px"><q><mark class="ph">[CITA DESTACADA DE UNA AUTORIDAD]</mark></q><cite><mark class="ph">[NOMBRE]</mark> · <mark class="ph">[CARGO E INSTITUCIÓN]</mark> · <mark class="ph">[FECHA]</mark></cite></figure>
-        <figure class="quote" style="margin:0 0 16px"><q><mark class="ph">[CITA DESTACADA DE UNA AUTORIDAD]</mark></q><cite><mark class="ph">[NOMBRE]</mark> · <mark class="ph">[CARGO E INSTITUCIÓN]</mark> · <mark class="ph">[FECHA]</mark></cite></figure>
-        <div class="card"><h4>Explicación institucional</h4><p>La Fiscalía informó que, al 31 de octubre de 2026, tenía 324 inmuebles asegurados o restituidos, 347 casos ante jueces y 135 mediaciones exitosas, incluidos expedientes de años anteriores (comunicado CS2026-388). <a href="https://www.fgjcdmx.gob.mx/comunicacion/nota/CS2026-388">Ver comunicado</a></p></div>
-      </div>
-    </div>
+    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.3</span><h3>La voz de un abogado</h3></div>
+    <p class="lead">Una mirada jurídica para entender qué se considera despojo, cómo se acredita y qué herramientas legales tienen las personas afectadas.</p>
+    <div class="featured" id="auth-videos" style="grid-template-columns:minmax(0,1fr);max-width:720px"></div>
   </div>
 
   <!-- 3.4 ¿Qué puedes hacer si eres víctima? -->
@@ -1182,7 +1019,7 @@ dialog[open]{animation:pop .35s var(--ease)}
         <summary>Dónde solicitar asesoría jurídica</summary>
         <div class="panel">
           <p>No todos los conflictos relacionados con una vivienda constituyen el delito de despojo. Algunos problemas de arrendamiento, herencias, límites de propiedad o incumplimiento de contratos deben resolverse por la vía civil. Por eso es importante recibir asesoría legal antes de iniciar un procedimiento.</p>
-          <p>La Fiscalía CDMX ofrece orientación legal y atención ciudadana las 24 horas en el 55 5200 9000. <mark class="ph">[AGREGAR instituciones de asesoría jurídica gratuita, clínicas jurídicas y organizaciones civiles, con contacto verificado]</mark></p>
+          <p>La Fiscalía CDMX ofrece orientación legal y atención ciudadana las 24 horas en el 55 5200 9000.</p>
         </div>
       </details>
     </div>
@@ -1195,36 +1032,17 @@ dialog[open]{animation:pop .35s var(--ease)}
     </div>
   </div>
 
-  <!-- 3.5 ¿Qué pasa cuando la justicia no llega? -->
+  <!-- 3.5 Lo que informan las autoridades -->
   <div class="sub" id="justicia">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.5</span><h3>¿Qué pasa cuando la justicia no llega?</h3></div>
-    <p class="lead">Obstáculos institucionales y el contraste entre lo que informan las autoridades y lo que cuentan las personas.</p>
-    <div class="contrast">
-      <div>
-        <h4>Lo que informan las autoridades</h4>
-        <ul>
-          <li>Gabinete: de 1,032 asuntos recibidos entre junio de 2025 y julio de 2026, 388 se consideraron posibles despojos.</li>
-          <li>Fiscalía: de 819 carpetas revisadas entre el 5 de agosto y el 31 de octubre de 2026, 258 se confirmaron como despojo.</li>
-          <li>Fiscalía, al 31 de octubre de 2026: 324 inmuebles asegurados o restituidos, 347 casos ante jueces y 135 mediaciones exitosas, incluidos expedientes anteriores.</li>
-        </ul>
-        <p class="note" style="margin-top:14px">Cifras oficiales difundidas por prensa y comunicados. No incluyen cuánto tardó cada caso ni qué pasó con las personas.</p>
-      </div>
-      <div>
-        <h4>Lo que cuentan las personas</h4>
-        <ul>
-          <li><mark class="ph">[TESTIMONIO 1: experiencia de una persona afectada]</mark></li>
-          <li><mark class="ph">[TESTIMONIO 2]</mark></li>
-          <li><mark class="ph">[TESTIMONIO 3]</mark></li>
-        </ul>
-        <p style="font-size:14px;color:var(--hero-muted);margin-top:14px">Los testimonios son relatos de las personas y no comprueban por sí mismos los hechos. Se contrastan con documentos e instituciones.</p>
-      </div>
+    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>3.5</span><h3>Lo que informan las autoridades</h3></div>
+    <div class="chart-box">
+      <ul class="plain">
+        <li><strong>Gabinete:</strong> de 1,032 asuntos recibidos entre junio de 2025 y julio de 2026, 388 se consideraron posibles despojos.</li>
+        <li><strong>Fiscalía:</strong> de 819 carpetas revisadas entre el 5 de agosto y el 31 de octubre de 2026, 258 se confirmaron como despojo.</li>
+        <li><strong>Fiscalía, al 31 de octubre de 2026:</strong> 324 inmuebles asegurados o restituidos, 347 casos ante jueces y 135 mediaciones exitosas, incluidos expedientes anteriores (comunicado CS2026-388). <a href="https://www.fgjcdmx.gob.mx/comunicacion/nota/CS2026-388" target="_blank" rel="noopener">Ver comunicado</a></li>
+      </ul>
+      <p class="note" style="margin-top:14px">Son cifras oficiales difundidas por prensa y comunicados. Las del Gabinete y las de la Fiscalía corresponden a universos y periodos distintos: no son etapas de un mismo proceso ni se pueden comparar entre sí. Tampoco incluyen cuánto tardó cada caso ni qué pasó con las personas.</p>
     </div>
-    <ol class="obst">
-      <li><b>Devolución pendiente</b><span>Aunque la autoridad asegure o recupere un inmueble, la devolución formal puede tardar. En noviembre de 2025, en Iztapalapa, la devolución a una persona adulta mayor seguía pendiente. En septiembre de 2026 se presentó una iniciativa para agilizar esas devoluciones.</span></li>
-      <li><b>Procesos largos</b><span>Las personas afectadas enfrentan procesos largos, problemas legales y dificultades para recuperar su hogar. <mark class="ph">[DOCUMENTAR tiempos con casos reportados]</mark></span></li>
-      <li><b>Falta de información</b><span>No siempre queda claro qué va a pasar con la casa ni quién lo explica a la persona afectada. <mark class="ph">[CONTRASTAR con testimonios]</mark></span></li>
-      <li><b>Otro obstáculo</b><span><mark class="ph">[OBSTÁCULO INSTITUCIONAL POR DOCUMENTAR]</mark></span></li>
-    </ol>
   </div>
 </div>
 </section>
@@ -1276,37 +1094,68 @@ dialog[open]{animation:pop .35s var(--ease)}
           <p><b>Qué vía suele corresponder</b>Puede haber a la vez despojo, fraude o falsificación de documentos, y la carpeta puede cambiar de clasificación.</p>
         </div></article>
     </div>
-    <p class="note" style="margin-top:20px">Fuentes: guía de la investigación y definición del artículo 237 del Código Penal de la Ciudad de México. <mark class="ph">[REVISIÓN JURÍDICA de cada tarjeta]</mark></p>
+    <p class="note" style="margin-top:20px">Fuentes: guía de la investigación y definición del artículo 237 del Código Penal de la Ciudad de México.</p>
+    <div class="chart-box" id="que-es-no-es" style="margin-top:26px">
+      <h4>Qué es y qué no es despojo</h4>
+      <p class="csub">Explicación general, no asesoría legal: cada caso depende de los hechos y de lo que determine la autoridad.</p>
+      <div class="tbl" style="margin-top:14px"><table class="stack truth">
+        <thead><tr><th>Situación</th><th>¿Es despojo?</th><th>Qué suele pasar</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Situación">Alguien ocupa una casa o un terreno ajeno con violencia, amenazas, engaños o a escondidas.</td><td data-label="¿Es despojo?"><span class="yes">Sí, es el caso típico.</span></td><td data-label="Qué suele pasar">Se denuncia como despojo y se investiga.</td></tr>
+          <tr><td data-label="Situación">Alguien usa escrituras o firmas falsas para quedarse con un inmueble.</td><td data-label="¿Es despojo?"><span class="mid">Puede serlo.</span></td><td data-label="Qué suele pasar">Puede haber a la vez despojo, fraude o falsificación de documentos, y la carpeta puede cambiar de clasificación.</td></tr>
+          <tr><td data-label="Situación">Un familiar que vive en la casa se niega a salir, o la vende sin permiso.</td><td data-label="¿Es despojo?"><span class="mid">Depende.</span></td><td data-label="Qué suele pasar">Puede ser despojo, abuso de confianza o un conflicto familiar o de herencia. Organizaciones civiles han reportado despojos a personas mayores donde los responsables son familiares.</td></tr>
+          <tr><td data-label="Situación">Un inquilino deja de pagar o no entrega el inmueble al terminar el contrato.</td><td data-label="¿Es despojo?"><span class="no">Normalmente no.</span></td><td data-label="Qué suele pasar">Es un conflicto civil de arrendamiento, que se resuelve ante un juez civil.</td></tr>
+          <tr><td data-label="Situación">Un juez ordena un desalojo después de un juicio y se ejecuta conforme a su resolución.</td><td data-label="¿Es despojo?"><span class="no">No.</span></td><td data-label="Qué suele pasar">Es el cumplimiento de una resolución judicial. Si alguien desaloja por su cuenta, sin orden, sí podría ser despojo.</td></tr>
+          <tr><td data-label="Situación">Herederos o copropietarios discuten quién es dueño o quién puede usar el inmueble.</td><td data-label="¿Es despojo?"><span class="no">Normalmente no.</span></td><td data-label="Qué suele pasar">Es un conflicto civil (sucesión o copropiedad).</td></tr>
+          <tr><td data-label="Situación">Un grupo ocupa un predio o un edificio (a veces llamado «invasión»).</td><td data-label="¿Es despojo?"><span class="mid">Suele denunciarse como despojo.</span></td><td data-label="Qué suele pasar">Se investiga como tal; la autoridad confirma después si lo es.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
   </div>
 
   <!-- 4.2 Casos que generan confusión -->
   <div class="sub" id="confusion">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>4.2</span><h3>Casos que generan confusión</h3></div>
     <p class="lead">Acontecimientos mediáticos que se suelen mezclar con el despojo. No damos por hecha su clasificación jurídica: aquí van las preguntas que hay que responder para saber de qué se trata.</p>
-    <div class="cols-2">
-      <article class="case-ph">
-        <span class="demo-flag" style="align-self:flex-start">Espacio por completar</span>
-        <h4>Conflictos relacionados con Airbnb</h4>
-        <p><mark class="ph">[DESCRIPCIÓN DEL CASO O NOTICIA SOBRE AIRBNB: fecha, ubicación, medio]</mark></p>
-        <div class="qs">
-          <div><b>¿Qué tipo de relación había?</b>¿Contrato de arrendamiento, estancia temporal, otro? <mark class="ph">[RESPONDER]</mark></div>
-          <div><b>¿Hubo orden de un juez?</b>¿Quién retiró a las personas y con qué documento? <mark class="ph">[RESPONDER]</mark></div>
-          <div><b>¿Quién decide?</b>¿Autoridad civil, penal o administrativa? <mark class="ph">[RESPONDER]</mark></div>
+    <div class="readings">
+      <details class="reading-card" id="art-airbnb">
+        <summary>
+          <span class="reading-title">Conflictos relacionados con Airbnb</span>
+          <span class="reading-description">Estancias temporales, anfitriones, huéspedes y propietarios: cuando un conflicto en una vivienda rentada por plataforma se confunde con despojo.</span>
+          <span class="reading-action"><span>Leer más</span><span>Cerrar</span></span>
+        </summary>
+        <div class="reading-body">
+          <p>Los conflictos en viviendas rentadas por plataformas de estancia temporal pueden parecer despojo cuando alguien pierde el acceso al inmueble. Para saber de qué se trata hay que responder tres preguntas:</p>
+          <ol class="cd-ol">
+            <li><strong>¿Qué tipo de relación había? </strong>Contrato de arrendamiento, estancia temporal u otra.</li>
+            <li><strong>¿Hubo orden de un juez? </strong>Quién retiró a las personas y con qué documento.</li>
+            <li><strong>¿Quién decide? </strong>Una autoridad civil, penal o administrativa, según los hechos.</li>
+          </ol>
         </div>
-      </article>
-      <article class="case-ph">
-        <span class="demo-flag" style="align-self:flex-start">Resumen · análisis por completar</span>
-        <h4>Maricarmen Abascal, en España</h4>
-        <p>En septiembre de 2026, una mujer de 87 años salió en camilla del departamento de Madrid donde vivía desde hacía 71 años, tras una orden de desalojo derivada de un conflicto sobre su contrato de alquiler. <a href="#art-maricarmen" data-open="art-maricarmen">Leer el artículo completo</a>.</p>
-        <div class="qs">
-          <div><b>Por qué confunde</b>Un hogar de décadas, un desalojo y protestas públicas hacen que se hable de «despojo» en sentido cotidiano. <mark class="ph">[AJUSTAR]</mark></div>
-          <div><b>Qué hay que precisar</b>Hubo un proceso judicial y una orden. Es un caso bajo la ley española, distinta a la de la Ciudad de México. <mark class="ph">[CLASIFICACIÓN JURÍDICA POR PRECISAR]</mark></div>
+      </details>
+      <details class="reading-card" id="art-maricarmen">
+        <summary>
+          <span class="reading-title">Maricarmen Abascal, en España</span>
+          <span class="reading-description">En septiembre de 2026, una mujer de 87 años salió en camilla del departamento de Madrid donde vivía desde hacía 71 años, tras una orden de desalojo derivada de un conflicto sobre su contrato de alquiler.</span>
+          <span class="reading-action"><span>Leer artículo</span><span>Cerrar artículo</span></span>
+        </summary>
+<div class="reading-body">
+          <p>Por: Carlota Pacheco Kiewek</p>
+          <p>Durante 71 años, Maricarmen Abascal vivió en el mismo departamento, ubicado en el barrio de Retiro, en Madrid. Llegó a los 17 años junto con sus padres y ahí construyó gran parte de su vida. Sin embargo, el 23 de septiembre de 2026, a sus 87 años, tuvo que abandonar su hogar en una camilla, mientras cientos de personas se reunían afuera para intentar detener el desalojo. Su historia provocó protestas en distintas partes de España y volvió a poner sobre la mesa el problema del acceso a la vivienda y la situación de las personas mayores frente a este tipo de conflictos.</p>
+          <p>El origen del problema se remonta a 1956, cuando su padre firmó el contrato de alquiler del departamento. En aquella época existía en España un régimen conocido como renta antigua, que permitía mantener contratos de larga duración con precios por debajo del mercado. Tras la muerte de su padre, el contrato pasó a su madre y, cuando ella falleció en 2005, Maricarmen continuó viviendo ahí. Durante años pagó alrededor de 500 euros mensuales, incluidos algunos gastos.</p>
+          <p>El conflicto comenzó en 2018, cuando la empresa inmobiliaria Urbagestión compró el departamento por aproximadamente 240 mil euros. La compañía argumentó que Maricarmen ya no tenía derecho a conservar el contrato, porque este había pasado de su padre a su madre y después a ella. La legislación española establece límites para transmitir los contratos de renta antigua entre familiares y contempla algunas excepciones, entre ellas ciertos casos de personas mayores de 65 años con una discapacidad oficialmente reconocida. Maricarmen tenía reconocida una discapacidad del 50%, por debajo del porcentaje requerido para acogerse a esa excepción.</p>
+          <p>Aunque ella continuó pagando la renta, la empresa inició un procedimiento judicial para recuperar el inmueble. En 2022, la Audiencia Provincial de Madrid resolvió que la segunda transmisión del contrato no estaba permitida. Maricarmen intentó recurrir la decisión ante el Tribunal Supremo, pero su recurso no fue admitido. La inmobiliaria llegó a ofrecerle un nuevo contrato por alrededor de 1,600 euros al mes, una cantidad que superaba su pensión, de aproximadamente 1,400 euros.</p>
+          <p>Después de varios intentos de desalojo que se habían pospuesto por las movilizaciones de vecinos y organizaciones, la orden finalmente se ejecutó el 23 de septiembre de 2026. Desde la noche anterior, cientos de personas se habían reunido frente al edificio, convocadas por el Sindicato de Inquilinas de Madrid, para intentar impedir que Maricarmen fuera expulsada de la vivienda en la que había vivido durante siete décadas. Ese día salió del departamento en una camilla y fue trasladada al Hospital Gregorio Marañón.</p>
+          <p>La noticia generó una fuerte reacción pública. Distintas personas y organizaciones comenzaron a buscar alternativas para que pudiera recuperar su hogar, e incluso hubo quien se ofreció a cubrir el costo de un nuevo alquiler. También intervinieron el Ministerio de Vivienda y el Ayuntamiento de Madrid. Su caso se convirtió en parte de una discusión más amplia sobre la crisis de vivienda en España, donde los precios de compra y alquiler han aumentado considerablemente. De acuerdo con un análisis publicado por El País, entre 2015 y 2025 el precio de compra de vivienda subió un 80% y el de los alquileres un 87%, mientras que la renta por persona aumentó alrededor de un 50%.</p>
+          <p>El 28 de septiembre se alcanzó un acuerdo entre la inmobiliaria, la representación legal de Maricarmen, el Sindicato de Inquilinas y el Ayuntamiento de Madrid. La empresa aceptó permitirle regresar mediante un contrato de ocho años, con una renta similar a la que pagaba anteriormente. El 2 de octubre recibió las llaves de su departamento. Sin embargo, nunca pudo volver a vivir ahí: cinco días después, el 7 de octubre, falleció en el Hospital Gregorio Marañón, donde permanecía desde el día del desalojo.</p>
+          <p>La historia de Maricarmen dejó preguntas sobre la protección de las personas mayores, los derechos de quienes llevan décadas habitando una vivienda y las consecuencias que puede tener un conflicto inmobiliario en la vida de una persona. Después de 71 años en el mismo lugar, recuperó las llaves de su casa, pero murió antes de poder regresar. Su caso se convirtió en un símbolo de las dificultades que enfrentan muchas personas para conservar un hogar en un mercado de vivienda cada vez más complicado.</p>
         </div>
-      </article>
+      </details>
     </div>
     <div class="chart-box" style="margin-top:22px">
       <h4>Despojo, desalojo, ocupación y arrendamiento</h4>
-      <p class="csub">Diferencias generales <mark class="ph">[REVISIÓN JURÍDICA]</mark></p>
+      <p class="csub">Diferencias generales</p>
       <div class="tbl" style="margin-top:14px"><table class="stack wide">
         <thead><tr><th>Término</th><th>Qué es</th><th>¿Quién lo decide?</th><th>¿Es delito?</th></tr></thead>
         <tbody>
@@ -1317,31 +1166,6 @@ dialog[open]{animation:pop .35s var(--ease)}
         </tbody>
       </table></div>
     </div>
-  </div>
-
-  <!-- 4.3 ¿Qué hacer si sospechas que eres víctima? -->
-  <div class="sub" id="secuencia">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>4.3</span><h3>¿Qué hacer si sospechas que eres víctima?</h3></div>
-    <p class="lead">Perder una vivienda no significa perder el derecho a defenderla. Actúa con rapidez, reúne pruebas y acude a las autoridades.</p>
-    <ol class="seq">
-      <li><b>No te enfrentes directamente</b><p>Evita confrontar a quienes ocupan tu vivienda. Si hay riesgo, llama al 911.</p><a href="#g-donde" data-open="g-donde">Ver detalle</a></li>
-      <li><b>Reúne documentos</b><p>Escrituras, contratos, recibos, identificación, fotografías y mensajes.</p><a href="#g-docs" data-open="g-docs">Ver detalle</a></li>
-      <li><b>Denuncia ante la Fiscalía</b><p>Pide que se abra una carpeta de investigación y conserva tu número.</p><a href="#g-denuncia" data-open="g-denuncia">Ver detalle</a></li>
-      <li><b>Pide atención del Gabinete</b><p>Llama al 55 5345 8120 para orientación. FIDAMPU: 55 5346 8632.</p><a href="#quien-protege">Ver instituciones</a></li>
-      <li><b>Da seguimiento</b><p>Pregunta por el avance de tu carpeta y busca asesoría jurídica.</p><a href="#g-asesoria" data-open="g-asesoria">Ver detalle</a></li>
-    </ol>
-  </div>
-
-  <!-- 4.4 Glosario jurídico (datos en GLOSS) -->
-  <div class="sub" id="glosario">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>4.4</span><h3>Glosario jurídico</h3></div>
-    <div class="gsearch">
-      <label class="sr" for="g-q">Buscar un término</label>
-      <input id="g-q" type="search" placeholder="Buscar un término, por ejemplo «carpeta»" autocomplete="off">
-      <span class="gcount" id="g-count" aria-live="polite"></span>
-    </div>
-    <div class="alpha" id="g-alpha" role="group" aria-label="Filtrar por letra"></div>
-    <div class="glossary" id="g-list"></div>
   </div>
 </div>
 </section>
@@ -1363,7 +1187,6 @@ dialog[open]{animation:pop .35s var(--ease)}
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>5.1</span><h3>El equipo</h3></div>
     <p class="lead">Somos un equipo de estudiantes de la carrera de Comunicación en la Universidad Iberoamericana interesados en contar historias que permitan entender mejor las problemáticas que nos rodean.</p>
     <div class="team" id="team"></div>
-    <p class="note" style="margin-top:18px"><mark class="ph">[AGREGAR fotografía y responsabilidad de cada integrante]</mark></p>
   </div>
 
   <!-- 5.2 Sobre la investigación -->
@@ -1389,10 +1212,19 @@ dialog[open]{animation:pop .35s var(--ease)}
       <p>¿Cómo experimentan las personas el proceso de despojo de su vivienda y qué consecuencias tiene en sus vidas?</p>
     </div>
     <div class="methods">
-      <div class="card"><h4>Testimonios y entrevistas</h4><p>Escuchamos a personas que han vivido un despojo. Antes de publicar cada perfil reconstruimos los hechos, revisamos los documentos y contrastamos lo dicho con las instituciones. Los nombres se publican solo con consentimiento. <mark class="ph">[DETALLAR guía de entrevista, número de entrevistas y criterios de selección]</mark></p></div>
-      <div class="card"><h4>Revisión documental</h4><p>Revisamos notas periodísticas, estudios académicos, comunicados oficiales y normas. Cada fuente aparece en la bibliografía. <mark class="ph">[DETALLAR criterios de selección de fuentes]</mark></p></div>
-      <div class="card"><h4>Recopilación y análisis de datos</h4><p>Reunimos cifras públicas de la Fiscalía y del Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública. Cada cifra va con su fuente y su fecha de corte; no mezclamos periodos ni fuentes, y marcamos como estimado lo que no está publicado. <mark class="ph">[DETALLAR solicitudes de transparencia]</mark></p></div>
-      <div class="card"><h4>Verificación</h4><p>Las cifras tienen un estado de verificación (verificado, parcial, pendiente o estimado). Los casos permanecen «en verificación» hasta contrastarlos con documentos. <mark class="ph">[DETALLAR proceso de verificación]</mark></p></div>
+      <div class="card"><h4>Testimonios y entrevistas</h4><p>Escuchamos a personas que han vivido un despojo. Antes de publicar cada perfil reconstruimos los hechos, revisamos los documentos y contrastamos lo dicho con las instituciones. Los testimonios se publican de forma anónima, sin nombre ni ubicación.</p></div>
+      <div class="card"><h4>Revisión documental</h4><p>Revisamos notas periodísticas, estudios académicos, comunicados oficiales y normas. Cada fuente aparece en la bibliografía.</p></div>
+      <div class="card"><h4>Recopilación y análisis de datos</h4><p>Reunimos cifras públicas de la Fiscalía y del Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública. Cada cifra va con su fuente y su fecha de corte; no mezclamos periodos ni fuentes, y no mostramos como dato observado lo que no está publicado.</p></div>
+      <div class="card"><h4>Verificación</h4><p>Contrastamos los hechos de cada caso con documentos y con lo que informan las instituciones, y las personas señaladas conservan la presunción de inocencia. Las cifras se leen siempre con su fuente y su fecha de corte.</p></div>
+    </div>
+    <div class="notebox" style="margin-top:22px">
+      <h4>Qué no tenemos con precisión (y cómo lo resolvimos)</h4>
+      <ul>
+        <li><strong>El total de 2022 no está publicado por separado.</strong> Lo estimamos en unas 4,040 y no lo mostramos en la gráfica anual: son los 25,018 de enero de 2020 a abril de 2026, menos los demás años y los primeros cuatro meses de 2026. Es coherente con el dato de que de enero a octubre de 2022 hubo 3,371 carpetas.</li>
+        <li><strong>Enero a octubre de 2025 tampoco está publicado.</strong> Lo estimamos en unas 3,200: lo que se sabe de enero a septiembre (2,896), más un tercio de lo que quedó de octubre a diciembre. Por eso no la mostramos como cifra observada ni comparamos 2026 contra el mismo periodo de 2025.</li>
+        <li><strong>Cifras de años distintos salen de reportes de momentos distintos,</strong> y la Fiscalía puede actualizar sus registros. Otra serie periodística da cifras más altas para 2020–2023, pero no cuadra con el total oficial de 25,018, así que no la usamos.</li>
+        <li><strong>No hay cifras mensuales publicadas de 2025,</strong> por lo que no se puede comparar mes contra mes.</li>
+      </ul>
     </div>
   </div>
 
@@ -1400,21 +1232,6 @@ dialog[open]{animation:pop .35s var(--ease)}
   <div class="sub" id="biblioteca">
     <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>5.4</span><h3>Bibliografía y documentos</h3></div>
     <div class="library" id="library"></div>
-  </div>
-
-  <!-- 5.5 Créditos -->
-  <div class="sub" id="creditos">
-    <div class="sub-head"><span class="n"><i class="key" aria-hidden="true"></i>5.5</span><h3>Créditos</h3></div>
-    <div class="credits">
-      <div><b>Proyecto</b>Mi casa no es tu casa CDMX</div>
-      <div><b>Institución</b>Universidad Iberoamericana, Comunicación</div>
-      <div><b>Dirección y asesoría</b><mark class="ph">[NOMBRE]</mark></div>
-      <div><b>Investigación y reportaje</b>Equipo del proyecto (ver 5.1)</div>
-      <div><b>Datos y cifras</b><mark class="ph">[NOMBRE(S)]</mark></div>
-      <div><b>Video y fotografía</b><mark class="ph">[NOMBRE(S)]</mark></div>
-      <div><b>Diseño y desarrollo web</b><mark class="ph">[NOMBRE(S)]</mark></div>
-      <div><b>Agradecimientos</b><mark class="ph">[PERSONAS E INSTITUCIONES]</mark></div>
-    </div>
   </div>
 </div>
 </section>
@@ -1429,13 +1246,36 @@ dialog[open]{animation:pop .35s var(--ease)}
     </div>
   </div>
 </section>
+
+<section class="sec" id="consultar" aria-label="Para consultar: noticias y glosario">
+<div class="wrap">
+  <!-- Noticias (se generan desde el arreglo NEWS del script) -->
+  <div class="sub" id="noticias">
+    <div class="sub-head"><h3>Últimas noticias</h3></div>
+    <p class="lead">Registro de notas de prensa y comunicados sobre despojo en la Ciudad de México. Las personas señaladas conservan la presunción de inocencia.</p>
+    <div class="filters" id="news-filters" role="group" aria-label="Filtrar noticias"></div>
+    <div class="readings" id="news-list"></div>
+  </div>
+
+  <!-- Glosario jurídico (datos en GLOSS) -->
+  <div class="sub" id="glosario">
+    <div class="sub-head"><h3>Glosario jurídico</h3></div>
+    <div class="gsearch">
+      <label class="sr" for="g-q">Buscar un término</label>
+      <input id="g-q" type="search" placeholder="Buscar un término, por ejemplo «carpeta»" autocomplete="off">
+      <span class="gcount" id="g-count" aria-live="polite"></span>
+    </div>
+    <div class="alpha" id="g-alpha" role="group" aria-label="Filtrar por letra"></div>
+    <div class="glossary" id="g-list"></div>
+  </div>
+</div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Proyecto de investigación periodística sobre despojo de vivienda en la CDMX. La investigación sigue en curso y las cifras se publicarán después de verificarse. Las explicaciones jurídicas son generales y no sustituyen la asesoría de un abogado.</p>
+    <p>Proyecto de investigación periodística sobre despojo de vivienda en la CDMX. Las explicaciones jurídicas son generales y no sustituyen la asesoría de un abogado.</p>
     <div class="tools">
-      <button type="button" class="ph-btn" id="ph-btn" title="Saltar al siguiente contenido pendiente">Pendientes: <span id="ph-n">0</span></button>
       <button type="button" class="js-theme">Cambiar tema</button>
     </div>
   </div>
@@ -1445,7 +1285,7 @@ dialog[open]{animation:pop .35s var(--ease)}
 <!-- ============ DIÁLOGO: FICHA EXPANDIDA DEL CASO ============ -->
 <dialog id="case-dialog" aria-labelledby="cd-title">
   <button class="icon-btn dlg-close" type="button" id="cd-close" aria-label="Cerrar ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <div class="cd-hero" id="cd-hero"><div><span id="cd-meta"></span><h3 id="cd-title"></h3></div></div>
+  <div class="cd-hero" id="cd-hero"><a class="img-credit" id="cd-credit" href="#" target="_blank" rel="noopener" hidden></a><div><span id="cd-meta"></span><h3 id="cd-title"></h3></div></div>
   <div class="cd-body">
     <nav class="cd-nav" aria-label="Contenido de la ficha">
       <a href="#cd-contexto">Contexto</a><a href="#cd-cronologia">Cronología</a><a href="#cd-juridica">Situación jurídica</a><a href="#cd-medios">Repercusión mediática</a><a href="#cd-fuentes">Fuentes documentales</a>
@@ -1476,17 +1316,29 @@ dialog[open]{animation:pop .35s var(--ease)}
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-// Convierte los [MARCADORES] de un texto en <mark class="ph"> (sin usar innerHTML).
+// Añade texto plano a un nodo (se conserva el nombre «rich» por compatibilidad con el resto del script).
 function rich(str, target) {
   var out = target || document.createDocumentFragment();
-  String(str).split(/(\[[^\]]+\])/).forEach(function (p) {
-    if (!p) return;
-    if (p.charAt(0) === '[' && p.slice(-1) === ']') { var m = el('mark', 'ph', p); out.appendChild(m); }
-    else out.appendChild(document.createTextNode(p));
-  });
+  out.appendChild(document.createTextNode(String(str)));
   return out;
 }
 function richEl(tag, cls, str) { var e = el(tag, cls); rich(str, e); return e; }
+// Dibuja una lista de bloques (ver el comentario de CASES) dentro de un contenedor.
+function blocks(host, arr) {
+  arr.forEach(function (b) {
+    if (typeof b === 'string') { host.appendChild(el('p', null, b)); return; }
+    if (b.h) { host.appendChild(el('h5', null, b.h)); return; }
+    if (b.note) { host.appendChild(el('p', 'note', b.note)); return; }
+    var list = el(b.ol ? 'ol' : 'ul', b.ol ? 'cd-ol' : 'cd-ul');
+    (b.ol || b.ul).forEach(function (it) {
+      var li = el('li');
+      if (Array.isArray(it)) { li.appendChild(el('strong', null, it[0] + '. ')); li.appendChild(document.createTextNode(it[1])); }
+      else li.appendChild(document.createTextNode(it));
+      list.appendChild(li);
+    });
+    host.appendChild(list);
+  });
+}
 function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
 function r10(n) { return Math.round(n / 10) * 10; }
@@ -1500,49 +1352,228 @@ function onVisible(node, fn, th) {
 }
 
 /* ---------- 1. DATOS EDITABLES ---------- */
-// 1.1 Casos emblemáticos. Orden cronológico por «year» (los casos sin año van al final).
-// Sustituye cada [MARCADOR] por información verificada. «img» acepta una URL o ruta local.
+// 1.1 Casos emblemáticos (se muestran en el orden en que aparecen aquí).
+// «img»: ruta de la imagen (carpeta «imagenes», junto al index.html). Si no carga, se muestra una ilustración de respaldo.
+// «credit»: crédito de la imagen con enlace a su fuente original (se muestra como texto discreto sobre la foto). Déjalo en null si no hay fuente.
+// Los campos «context», «legal» y «media» admiten una lista de bloques:
+//   'texto'                      → párrafo
+//   { h: 'Subtítulo' }           → subtítulo
+//   { ul: ['a', 'b'] }           → lista con viñetas
+//   { ol: [['Título', 'texto']] } → lista numerada (cada elemento: texto o [negrita, texto])
+//   { note: 'texto' }            → nota en cursiva
+// «timeline»: [fecha, texto] o [fecha, texto, [subpuntos]].
+// «sources»: [texto, enlace]. Si el enlace va vacío, se muestra solo la referencia.
 var CASES = [
-  { year: 2016, img: '', title: '[NOMBRE DEL CASO 1]', date: '2016 · [FECHA]', loc: 'Coyoacán · [UBICACIÓN]',
-    desc: 'Salida del inmueble tras un procedimiento con un abogado. Dato preliminar del equipo, en verificación. [DESCRIPCIÓN]',
-    context: 'Según el equipo, la persona salió del inmueble tras un procedimiento con un abogado. Por verificar: expediente y honorarios de diez años, y presunta corrupción judicial. [CONTEXTO DEL CASO]',
-    timeline: [['[FECHA]', '[ACONTECIMIENTO 1]'], ['[FECHA]', '[ACONTECIMIENTO 2]'], ['[FECHA]', '[ACONTECIMIENTO 3]']],
-    legal: '[SITUACIÓN JURÍDICA: carpeta de investigación, juicio, sentencia o estado actual]',
-    media: '[REPERCUSIÓN MEDIÁTICA: notas, reportajes, reacciones]',
-    sources: [['[DOCUMENTO O NOTA]', '']] },
-  { year: 2019, img: '', title: '[NOMBRE DEL CASO 2]', date: '2019 · [FECHA]', loc: 'Coyoacán · [UBICACIÓN]',
-    desc: 'Presunta estafa ligada a la indemnización de un terreno familiar. Dato preliminar del equipo, en verificación. [DESCRIPCIÓN]',
-    context: 'Presunta estafa ligada a la indemnización de un terreno familiar. Por verificar: uso de prestanombres y amenazas. [CONTEXTO DEL CASO]',
-    timeline: [['[FECHA]', '[ACONTECIMIENTO 1]'], ['[FECHA]', '[ACONTECIMIENTO 2]'], ['[FECHA]', '[ACONTECIMIENTO 3]']],
-    legal: '[SITUACIÓN JURÍDICA]', media: '[REPERCUSIÓN MEDIÁTICA]', sources: [['Contrato de compraventa de la casa (por revisar)', ''], ['[DOCUMENTO O NOTA]', '']] },
-  { year: 2023, img: '', title: '[NOMBRE DEL CASO 3]', date: '2023 · [FECHA]', loc: 'La Conchita, Tláhuac · [UBICACIÓN]',
-    desc: 'Pérdida de un terreno de siembra. Dato preliminar del equipo, en verificación. [DESCRIPCIÓN]',
-    context: 'Pérdida de un terreno de siembra. Por verificar: la relación de la persona con el inmueble, amenazas y posibles actores involucrados. [CONTEXTO DEL CASO]',
-    timeline: [['[FECHA]', '[ACONTECIMIENTO 1]'], ['[FECHA]', '[ACONTECIMIENTO 2]'], ['[FECHA]', '[ACONTECIMIENTO 3]']],
-    legal: '[SITUACIÓN JURÍDICA]', media: '[REPERCUSIÓN MEDIÁTICA]', sources: [['[DOCUMENTO O NOTA]', '']] },
-  { year: null, img: 'imagenes/casocarlota.png', title: 'Doña Carlota', date: '[FECHA]', loc: '[ALCALDÍA] · [UBICACIÓN]',
-    desc: '[DESCRIPCIÓN DEL CASO DE DOÑA CARLOTA]',
-    context: '[CONTEXTO: quién es doña Carlota, qué pasó con su vivienda]',
-    timeline: [['[FECHA]', '[ACONTECIMIENTO 1]'], ['[FECHA]', '[ACONTECIMIENTO 2]'], ['[FECHA]', '[ACONTECIMIENTO 3]']],
-    legal: '[SITUACIÓN JURÍDICA]', media: '[REPERCUSIÓN MEDIÁTICA]', sources: [['[DOCUMENTO O NOTA]', '']] },
-  { year: null, img: '', title: '[NOMBRE DEL CASO 5]', date: '[FECHA]', loc: '[ALCALDÍA] · [UBICACIÓN]',
-    desc: '[DESCRIPCIÓN]',
-    context: '[CONTEXTO DEL CASO]',
-    timeline: [['[FECHA]', '[ACONTECIMIENTO 1]'], ['[FECHA]', '[ACONTECIMIENTO 2]'], ['[FECHA]', '[ACONTECIMIENTO 3]']],
-    legal: '[SITUACIÓN JURÍDICA]', media: '[REPERCUSIÓN MEDIÁTICA]', sources: [['[DOCUMENTO O NOTA]', '']] }
+  {
+    img: 'imagenes/casocarlota.png',
+    credit: { name: 'El Universal Hidalgo', url: 'https://www.eluniversalhidalgo.com.mx/tendencias/dona-carlota-un-analisis-a-profundidad/' },
+    title: 'El caso de doña Carlota',
+    date: '1 de abril de 2025',
+    loc: 'Ex Hacienda de Guadalupe, Chalco, Estado de México',
+    desc: 'Una disputa por vivienda que terminó en tragedia: un enfrentamiento armado dejó dos hombres muertos y un adolescente de 14 años herido.',
+    context: [
+      'La disputa comenzó el 27 de marzo de 2025, cuando Mariana “N” denunció ante la Fiscalía del Estado de México que varias personas habían ingresado presuntamente sin autorización a una vivienda de su propiedad, ubicada en la unidad habitacional Ex Hacienda de Guadalupe, en Chalco. Días después, su madre, Carlota “N”, de 74 años, acudió al domicilio acompañada de sus hijos para intentar recuperar el inmueble.',
+      'El 1 de abril, el conflicto terminó en un enfrentamiento armado. Carlota disparó contra las personas que se encontraban dentro de la vivienda: dos hombres murieron y un adolescente de 14 años resultó herido. El caso tuvo repercusión nacional y abrió una discusión sobre el despojo de viviendas, la legítima defensa y la justicia por propia mano.'
+    ],
+    timeline: [
+      ['27 de marzo de 2025', 'Mariana “N” denuncia ante la Fiscalía del Estado de México el ingreso presuntamente sin autorización de varias personas a su vivienda.'],
+      ['1 de abril de 2025', 'Enfrentamiento armado en la vivienda: dos hombres mueren y un adolescente de 14 años resulta herido.'],
+      ['2 de abril de 2025', 'Carlota y sus dos hijos son detenidos.'],
+      ['10 de abril de 2025', 'Los tres son vinculados a proceso por su probable participación en los hechos.'],
+      ['Abril de 2026', 'Carlota obtiene prisión domiciliaria para continuar su proceso.'],
+      ['Septiembre de 2026', 'Su hija consigue la restitución legal de la vivienda.'],
+      ['Octubre de 2026', 'Concluye la etapa intermedia del proceso y el procedimiento avanza hacia el juicio.']
+    ],
+    legal: [
+      'El 2 de abril de 2025, Carlota y sus dos hijos fueron detenidos. El 10 de abril, los tres fueron vinculados a proceso por su probable participación en los hechos. La defensa sostuvo que habían actuado en legítima defensa.',
+      'En abril de 2026, Carlota obtuvo prisión domiciliaria para continuar su proceso. Meses después, en septiembre, su hija consiguió la restitución legal de la vivienda. Sin embargo, recuperar el inmueble no significó el cierre del caso penal: en octubre de 2026 concluyó la etapa intermedia del proceso, por lo que el procedimiento avanzó hacia el juicio.'
+    ],
+    media: [
+      'En redes sociales, Carlota fue apodada «la abuelita justiciera». Mientras algunos usuarios expresaron solidaridad con la familia por la presunta ocupación de su vivienda, otros cuestionaron la violencia que terminó con dos vidas. Su historia puso sobre la mesa una contradicción: una familia consiguió recuperar legalmente su propiedad, pero el conflicto dejó consecuencias humanas y judiciales que van mucho más allá de un inmueble.'
+    ],
+    sources: [
+      ['El Universal Hidalgo: análisis del caso de doña Carlota.', 'https://www.eluniversalhidalgo.com.mx/tendencias/dona-carlota-un-analisis-a-profundidad/'],
+      ['Gobierno de la Ciudad de México: nota sobre el combate al despojo de vivienda y el llamado a denunciar ante el gabinete especializado (contexto).', 'https://www.jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/combate-gobierno-capitalino-el-despojo-de-vivienda-clara-brugada-llama-denunciar-este-delito-ante-el-gabinete-especializado'],
+      ['La Jornada (28 de agosto de 2025): denuncias por despojo ante la Fiscalía capitalina desde enero de 2023 (contexto).', 'https://www.jornada.com.mx/noticia/2025/08/28/capital/desde-enero-de-2023-9-mil-580-denuncias-por-despojo-ante-la-fiscalia-capitalina'],
+      ['El Universal: aumentan las denuncias por despojo en la CDMX, con Iztapalapa al frente (contexto).', 'https://www.eluniversal.com.mx/metropoli/aumentan-denuncias-por-despojo-en-cdmx-iztapalapa-lidera-con-mas-de-300-casos/']
+    ]
+  },
+  {
+    img: 'imagenes/casosanrafael.png',
+    credit: { name: 'El Sol de México', url: 'https://oem.com.mx/elsoldemexico/metropoli/con-manita-de-gato-atienden-a-personas-del-edificio-en-antonio-caso-16397520' },
+    title: 'Disputa por el edificio de Antonio Caso 104 y 108',
+    date: '2004',
+    loc: 'San Rafael, Cuauhtémoc, CDMX',
+    desc: 'La ocupación comenzó en algunos departamentos y se extendió a los locales. Después, el INVI intentó expropiar el edificio para construir vivienda social.',
+    context: [
+      'La ocupación comenzó en algunos departamentos y se extendió a los locales. Después, el INVI intentó expropiar el edificio para construir vivienda social.',
+      'El INVI es el Instituto de Vivienda de la Ciudad de México. Es una institución pública que apoya el acceso a la vivienda, principalmente para personas de bajos ingresos.'
+    ],
+    timeline: [
+      ['2004', 'Comienza la ocupación del edificio.'],
+      ['2013–2014', 'El INVI inicia el trámite de expropiación, que se cancela en 2014.'],
+      ['Febrero de 2026', 'Un juzgado federal ordena al INVI desalojar y devolver el edificio.']
+    ],
+    legal: ['En noviembre de 2026, los propietarios dijeron que el plazo había vencido y seguían sin recibir el edificio. El INVI informó que esperaba los resultados de una revisión estructural.'],
+    media: ['Excélsior dio seguimiento al caso y publicó la respuesta de Clara Brugada sobre la devolución del edificio.'],
+    sources: [
+      ['Excélsior: orden de devolución, respuesta de Clara Brugada y seguimiento de noviembre.', 'https://www.excelsior.com.mx/'],
+      ['El Sol de México: nota sobre la atención a las personas del edificio de Antonio Caso.', 'https://oem.com.mx/elsoldemexico/metropoli/con-manita-de-gato-atienden-a-personas-del-edificio-en-antonio-caso-16397520']
+    ]
+  },
+  {
+    img: 'imagenes/despojosdelvalle.jpeg',
+    credit: null,
+    title: 'Denuncia de despojo en Cerrada de Matías Romero 18',
+    date: '21 de julio de 2026',
+    loc: 'Del Valle, Benito Juárez, CDMX',
+    desc: 'Daneira Oviedo recibió una alerta de seguridad y denunció que varias personas habían entrado a su vivienda sin permiso.',
+    context: ['Daneira Oviedo recibió una alerta de seguridad y denunció que varias personas habían entrado a su vivienda sin permiso.'],
+    timeline: [
+      ['21 de julio de 2026', 'La Fiscalía abre una investigación.'],
+      ['25–29 de julio de 2026', 'La Fiscalía asegura la vivienda y detiene a dos mujeres.'],
+      ['4 de agosto de 2026', 'Un juez decide que las dos mujeres enfrenten un proceso por despojo agravado y mantiene la prisión preventiva.']
+    ],
+    legal: ['En septiembre, la investigación seguía abierta y las dos mujeres habían apelado la decisión del juez. La entrega de la vivienda seguía sin confirmarse.'],
+    media: ['Vecinos protestaron en avenida Coyoacán. Luego, el Gobierno de la CDMX anunció reuniones para revisar las denuncias de despojo en la zona.'],
+    sources: [
+      ['Fiscalía General de Justicia de la Ciudad de México: boletín sobre el caso.', 'https://www.fgjcdmx.gob.mx/'],
+      ['La Jornada: cobertura de la decisión del juez y la posible devolución de la vivienda.', 'https://web.jornada.com.mx/']
+    ]
+  },
+  {
+    img: 'imagenes/hermanostirado.png',
+    credit: { name: 'El País', url: 'https://elpais.com/mexico/2022-12-22/la-investigacion-apunta-a-tres-complices-mas-en-el-asesinato-de-los-hermanos-tirado-y-su-tio-en-la-colonia-roma.html' },
+    title: 'El caso de los hermanos Tirado',
+    date: '18 de diciembre de 2022',
+    loc: 'Calle Medellín 113, Roma Norte, Cuauhtémoc, CDMX',
+    desc: 'El hallazgo sin vida de Jorge y Andrés Tirado y de su tío José Luis González tuvo como trasfondo una disputa por la propiedad del inmueble donde vivían.',
+    context: [
+      'El 18 de diciembre de 2022, la Ciudad de México se conmocionó tras el hallazgo de los cuerpos sin vida de los hermanos Jorge y Andrés Tirado, así como de su tío José Luis González, al interior de un domicilio ubicado en el número 113 de la calle Medellín, en la colonia Roma Norte, alcaldía Cuauhtémoc.',
+      { ul: ['Andrés Tirado: actor de 27 años.', 'Jorge Tirado: músico de 35 años.', 'José Luis González: tío de los hermanos, de 73 años.'] },
+      'El caso tuvo como trasfondo una disputa por la propiedad del inmueble donde habitaban las víctimas y otras personas. De acuerdo con las investigaciones periodísticas y ministeriales, una mujer identificada como Blanca Hilda Ábrego había trabajado como cuidadora del propietario original de la vivienda. Tras el fallecimiento de este hombre, surgieron diferencias relacionadas con la posesión y los derechos sobre el inmueble.',
+      'La mujer y sus familiares habitaban la planta baja de la propiedad, mientras que los familiares del propietario ocupaban la planta alta. Las investigaciones señalaron que el conflicto por la vivienda habría sido el móvil del crimen. Las víctimas fueron privadas de su libertad y sometidas a violencia durante aproximadamente 48 horas. Una mujer, Margarita María Ochoa, tía de los hermanos y esposa de José Luis González, sobrevivió al secuestro.',
+      { note: 'Es importante precisar que la disputa inmobiliaria fue señalada como la principal línea de investigación de la Fiscalía, no como una resolución judicial definitiva sobre el móvil del crimen.' }
+    ],
+    timeline: [
+      ['Mayo de 2022', 'Fallece el propietario original del inmueble ubicado en la calle Medellín 113. Posteriormente se intensifican las diferencias entre sus familiares y Blanca Hilda Ábrego por la posesión de la vivienda.'],
+      ['16 de diciembre de 2022', 'Jorge y Andrés Tirado son vistos por última vez en la colonia Roma Norte. Ese mismo día, según el testimonio de la sobreviviente, comienza la privación de la libertad de los integrantes de la familia. Las víctimas son sometidas a golpes, amenazas y tortura.'],
+      ['17 de diciembre de 2022', 'Familiares, amigos y miembros de la comunidad artística comienzan a difundir fotografías y mensajes en redes sociales para solicitar ayuda en la localización de Jorge y Andrés.'],
+      ['18 de diciembre de 2022', 'Autoridades ingresan al domicilio y encuentran sin vida a Jorge Tirado, Andrés Tirado y José Luis González. Margarita María Ochoa es localizada con vida. La Fiscalía comienza las investigaciones por el triple homicidio y el posible despojo del inmueble.'],
+      ['19 de diciembre de 2022', 'Se detiene a Blanca Hilda Ábrego, su hija Sally y Azuher, pareja de esta última, por su probable participación en los hechos.'],
+      ['21 de diciembre de 2022', 'Un juez de control vincula a proceso a las tres personas detenidas inicialmente por el delito de secuestro agravado. Se les impone prisión preventiva y se establece un plazo de seis meses para la investigación complementaria.'],
+      ['24 de diciembre de 2022', 'Randy, familiar de las primeras personas detenidas, es vinculado a proceso por su probable participación en los hechos.'],
+      ['Enero–marzo de 2023', 'La Fiscalía continúa identificando a posibles participantes. El 2 de marzo, La Jornada informa sobre la detención de Luis, alias «El Soco», señalado como el séptimo implicado.'],
+      ['6 de marzo de 2023', 'Se reporta la prisión preventiva de Karla “N”, señalada por su presunta participación en la privación ilegal de la libertad de las víctimas.']
+    ],
+    legal: [
+      'El caso dio lugar a investigaciones por delitos relacionados con el secuestro agravado y el homicidio de las tres víctimas. Los principales avances jurídicos documentados son:',
+      { ul: [
+        'Primeras tres personas detenidas: Blanca Hilda, Sally y Azuher fueron vinculadas a proceso el 21 de diciembre de 2022 por secuestro agravado.',
+        'Randy: fue vinculado a proceso por su probable participación en los hechos.',
+        'Rebeca y José: también fueron investigados y puestos a disposición de autoridades judiciales por otros delitos relacionados con el caso.',
+        'Luis, alias «El Soco»: su detención fue reportada el 2 de marzo de 2023.',
+        'Karla: se reportó una orden de aprehensión y prisión preventiva en marzo de 2023.'
+      ] },
+      'Hasta noviembre de 2026 no hay manera de confirmar una sentencia definitiva, las penas impuestas o el resultado final de todos los procesos. Las personas señaladas conservan la presunción de inocencia.'
+    ],
+    media: [
+      'El caso causó mucho revuelo por estas razones:',
+      { ol: [
+        'Andrés y Jorge eran conocidos dentro de la comunidad cultural y artística de la capital. Su desaparición provocó que actores, músicos y otras personalidades difundieran mensajes para ayudar a localizarlos.',
+        'Las declaraciones de Margarita María Ochoa, sobreviviente del secuestro, permitieron conocer detalles sobre las agresiones que ocurrieron dentro del domicilio. El periódico El País publicó el 27 de diciembre de 2022 una investigación periodística basada en la transcripción del testimonio que la sobreviviente proporcionó a las autoridades.',
+        'La cobertura periodística puso sobre la mesa un problema relacionado con los conflictos por la propiedad de inmuebles, las disputas hereditarias y el despojo de viviendas.'
+      ] }
+    ],
+    sources: [
+      ['Cruz Flores, A. (2022, 20 de diciembre). FGJ: hay tres detenidos por el asesinato de los hermanos Tirado y su tío. La Jornada. Aporta información sobre las primeras detenciones y el despojo como línea de investigación.', ''],
+      ['Vela, D. S. (2022, 21 de diciembre). Asesinato de los hermanos Tirado: vinculan a proceso a tres detenidos por secuestro. El Financiero. Aporta información sobre la vinculación a proceso de las primeras tres personas detenidas.', ''],
+      ['Santos Cid, A. (2022, 27 de diciembre). Cuando movieron a mi esposo estaba vivo, después no escuché más: la tortura de 48 horas a la única superviviente del caso de los hermanos Tirado. El País. Investigación basada en el testimonio de Margarita María Ochoa.', ''],
+      ['Gómez Flores, L. (2023, 2 de marzo). Detienen al séptimo implicado en homicidio de los hermanos Tirado y su tío. La Jornada. Seguimiento de las detenciones y nuevos avances de la investigación.', ''],
+      ['Suprema Corte de Justicia de la Nación. (2023, 6 de marzo). Síntesis informativa del 6 de marzo de 2023. Recoge el reporte de la detención de una octava persona relacionada con el caso.', ''],
+      ['El País (2022, 22 de diciembre). La investigación apunta a tres cómplices más en el asesinato de los hermanos Tirado y su tío en la colonia Roma.', 'https://elpais.com/mexico/2022-12-22/la-investigacion-apunta-a-tres-complices-mas-en-el-asesinato-de-los-hermanos-tirado-y-su-tio-en-la-colonia-roma.html']
+    ]
+  },
+  {
+    img: 'imagenes/despojoinmobiliario.jpg',
+    credit: { name: 'Milenio', url: 'https://www.milenio.com/comunidad/como-evitar-despojo-casa-recomendaciones-cdmx' },
+    title: 'Despojo inmobiliario: el reportaje de La Jornada',
+    date: '8 de septiembre de 2025',
+    loc: 'Ciudad de México',
+    desc: 'Un reportaje de La Jornada expone cómo agentes del Ministerio Público, actuarios y notarios habrían facilitado distintas modalidades de despojo en la capital.',
+    context: [
+      'El despojo inmobiliario es un delito que consiste, en términos generales, en ocupar o aprovecharse ilegalmente de un inmueble ajeno, o impedir que su legítimo poseedor lo disfrute, mediante conductas que encuadran en la legislación penal.',
+      'En la Ciudad de México, este problema ha adquirido relevancia debido a la existencia de grupos que presuntamente utilizan documentos falsificados, procedimientos judiciales irregulares y amenazas para apropiarse de viviendas y propiedades.',
+      'El reportaje de La Jornada, publicado el 8 de septiembre de 2025, expone cómo algunas personas que deberían intervenir para proteger el patrimonio de los ciudadanos pueden terminar facilitando estos delitos.',
+      { h: 'Los tres actores que identifica la investigación' },
+      { ol: [
+        ['Agentes del Ministerio Público', 'Son los funcionarios encargados de recibir denuncias e investigar posibles delitos. Según los testimonios recopilados por el periódico, algunas víctimas enfrentan obstáculos cuando intentan denunciar un despojo, pues ciertos agentes les indican que deben resolver el conflicto por la vía civil, retrasando así las investigaciones penales.'],
+        ['Actuarios judiciales', 'Son funcionarios que realizan notificaciones y otras diligencias ordenadas por los órganos judiciales. El reportaje documenta casos en los que actuarios habrían validado documentos presuntamente falsos durante procedimientos judiciales relacionados con la posesión de inmuebles.'],
+        ['Notarios públicos', 'Son profesionales que dan fe pública de determinados actos jurídicos, como compraventas y otros instrumentos legales. La investigación señala que algunos notarios habrían validado operaciones inmobiliarias sin comprobar adecuadamente la identidad o presencia de las personas involucradas.']
+      ] },
+      { h: '¿Cómo funciona este tipo de despojo?' },
+      'De acuerdo con el reportaje, uno de los mecanismos identificados sigue un proceso como este:',
+      { ol: [
+        ['Identificación de una propiedad', 'Los responsables identifican una vivienda o inmueble que pueden intentar apropiarse.'],
+        ['Falsificación o simulación documental', 'Se utilizan documentos apócrifos, suplantación de identidad o supuestas compraventas.'],
+        ['Utilización de procedimientos legales', 'Se presentan documentos en procedimientos judiciales o registrales para aparentar derechos sobre la propiedad.'],
+        ['Ocupación del inmueble', 'En algunos casos se recurre a personas que ingresan por la fuerza y expulsan a los habitantes.'],
+        ['La víctima pierde el control de su propiedad', 'La persona afectada enfrenta procesos legales que pueden prolongarse durante años.']
+      ] },
+      { note: 'Esquema explicativo elaborado a partir de los mecanismos documentados por La Jornada. No todos los casos siguen necesariamente esta secuencia.' }
+    ],
+    timeline: [
+      ['2019', 'Inicio del periodo estadístico: comienza el periodo de seis años que utiliza La Jornada para analizar las carpetas de investigación por despojo en la CDMX.'],
+      ['2020', 'Caso de la colonia San Rafael: integrantes de la organización civil Construyendo un Proyecto de Vida A. C. se apoderan de un inmueble ubicado en Antonio Caso 104, colonia San Rafael. De acuerdo con el reportaje, existía una sentencia de desalojo emitida por un juez civil que no fue acatada.'],
+      ['2021', 'Caso de la unidad habitacional Fuerte de Loreto: se abre una carpeta de investigación por el despojo de departamentos en esta unidad habitacional. Según el abogado Andrés Saavedra, integrantes de La Unión Tepito ingresaron por la fuerza, cambiaron cerraduras y realizaron operaciones de venta de departamentos por cantidades inferiores a 100 mil pesos.'],
+      ['2019–2023', 'Aseguramiento de inmuebles: la Fiscalía General de Justicia de la CDMX reporta el aseguramiento de 1,007 inmuebles, de los cuales 432 fueron restituidos a quienes acreditaron la legítima posesión.'],
+      ['2024', 'Reconocimiento de problemas institucionales: el consejero jurídico y de servicios legales de la CDMX, Néstor Vargas Solano, reconoce ante el Congreso capitalino que la mesa interinstitucional para atender los despojos no había funcionado. También se expone la existencia de simulación de juicios inmobiliarios y posibles irregularidades relacionadas con notarios y otros funcionarios.'],
+      ['8 de septiembre de 2025', 'Publicación de la investigación de La Jornada: el periodista Kevin Ruiz publica el reportaje que documenta cómo agentes del Ministerio Público, actuarios y notarios habrían facilitado diferentes modalidades de despojo en la capital.'],
+      ['Agosto de 2026', 'Nuevas acciones de la Fiscalía: la Fiscalía capitalina anuncia la creación de tres áreas especializadas para investigar el despojo, identificar redes criminales y agilizar la restitución de inmuebles cuando proceda:', [
+        'Unidad de Análisis Criminal: reúne y organiza información de diferentes carpetas de investigación, conecta casos de despojo que podrían estar relacionados, identifica patrones de actuación y detecta posibles redes criminales y personas que aparecen recurrentemente en distintos expedientes.',
+        'Agencia de Judicialización Rápida: atiende casos que desde el inicio cuentan con pruebas suficientes, busca acelerar el aseguramiento de los inmuebles, promueve la restitución de las propiedades cuando legalmente corresponda y agiliza la presentación del caso ante un juez.',
+        'Agencia de Investigación Estratégica: investiga casos complejos y despojos que siguen patrones similares, posibles redes criminales, posibles fraudes procesales y simulaciones de actos jurídicos, y posibles suplantaciones de identidad. También indaga la posible participación de notarios, servidores públicos y otros actores.'
+      ]]
+    ],
+    legal: [
+      'Las investigaciones periodísticas han identificado a particulares, organizaciones civiles y servidores públicos presuntamente relacionados con diferentes mecanismos de despojo inmobiliario en la Ciudad de México.',
+      'Uno de los casos documentados involucra a integrantes de la organización Construyendo un Proyecto de Vida A. C., señalados por apropiarse de un inmueble en la colonia San Rafael. Asimismo, investigaciones posteriores han expuesto posibles irregularidades de funcionarios de la Fiscalía y otros servidores públicos.',
+      'El 25 de agosto de 2026, la Fiscalía capitalina informó sobre ocho carpetas de investigación contra 14 servidores públicos por posibles actos de corrupción y omisiones en casos de despojo. Hasta hoy no se han reportado sanciones contra ellos.',
+      { note: 'Aunque existen sentencias condenatorias por el delito de despojo en otros expedientes de la Ciudad de México, no se debe atribuir responsabilidad penal a las personas señaladas en los reportajes sin contar con una resolución judicial que lo confirme.' }
+    ],
+    media: [
+      'El reportaje de La Jornada tuvo relevancia porque expuso un problema que va más allá de la ocupación ilegal de una vivienda: la posible participación de personas que trabajan dentro de las instituciones encargadas de garantizar la justicia. Su repercusión puede dividirse en cuatro aspectos:',
+      { ol: [
+        ['Visibilización de la corrupción institucional', 'La investigación puso atención sobre la posible participación de agentes del Ministerio Público, actuarios y notarios en procedimientos que terminan perjudicando a los propietarios. Esto generó cuestionamientos sobre la confianza que los ciudadanos pueden tener en las instituciones encargadas de proteger su patrimonio.'],
+        ['Exposición de las dificultades para recuperar una propiedad', 'El reportaje muestra que el problema no termina cuando una persona pierde su vivienda. Las víctimas pueden pasar años intentando recuperarla mediante procedimientos judiciales y administrativos. En septiembre de 2024, otro reportaje de La Jornada ya había señalado que la mesa interinstitucional para atender los despojos no había funcionado y que la restitución de inmuebles era muy limitada.'],
+        ['Debate sobre la protección del patrimonio', 'La investigación también contribuyó a poner sobre la mesa la vulnerabilidad de adultos mayores, personas que viven solas y propietarios que no necesariamente cuentan con los recursos económicos para enfrentar procesos legales prolongados.'],
+        ['Respuesta de las autoridades', 'En agosto de 2026, la Fiscalía anunció nuevas áreas especializadas y medidas para acelerar las investigaciones y la restitución de propiedades. Esto muestra que el problema continuó siendo objeto de atención institucional después de la publicación del reportaje de 2025.']
+      ] }
+    ],
+    sources: [
+      ['Ruiz, K. (2025, 8 de septiembre). MP, actuarios y hasta notarios han facilitado los despojos en la CDMX. La Jornada. Investigación principal sobre la posible participación de funcionarios y notarios.', ''],
+      ['Hernández García, S. (2024, 21 de septiembre). Fracasó instancia para atender despojos de inmuebles en CDMX. La Jornada. Antecedentes sobre las dificultades institucionales para atender los despojos.', 'https://www.jornada.com.mx/noticia/2024/09/21/capital/fracaso-instancia-para-atender-despojos-de-inmuebles-en-cdmx-7219'],
+      ['Ruiz, K., y Fuentes, D. (2025, 25 de mayo). Notarios y funcionarios participan en despojo: Fiscalía de la CDMX; adultos mayores y mujeres las más vulnerables. El Universal. Investigación sobre las modalidades de despojo y la posible participación de notarios y funcionarios.', ''],
+      ['Congreso de la Ciudad de México. (2025). Plan de Política Criminal y Programa de Persecución Penal 2025: diagnóstico del fenómeno criminal de despojo. Documento institucional con el diagnóstico de la Fiscalía sobre el fenómeno del despojo y sus cifras de 2019 a 2024.', ''],
+      ['Fiscalía General de Justicia de la Ciudad de México. (2026, 5 de agosto). Bertha Alcalde Luján presenta nuevas acciones de la Fiscalía CDMX para investigar y combatir el delito de despojo. Información oficial sobre las nuevas acciones para investigar y combatir el despojo.', ''],
+      ['Milenio: cómo evitar el despojo de una casa, recomendaciones en la CDMX.', 'https://www.milenio.com/comunidad/como-evitar-despojo-casa-recomendaciones-cdmx']
+    ]
+  }
 ];
-CASES.sort(function (a, b) { return (a.year == null ? 1e9 : a.year) - (b.year == null ? 1e9 : b.year); });
 
 // 1.2 Videos. «youtube»: ID o enlace de YouTube. «file»: ruta de un video local (.mp4). «poster»: imagen de portada.
+// Los testimonios van de forma anónima (sin nombre ni ubicación). Si un reportaje no tiene video, la tarjeta avisa que llegará pronto.
 var VIDEOS = [
-  { id: 'r1', group: 'featured', title: '[TÍTULO DEL REPORTAJE 1]', who: 'Martha de la Mora', dur: '[00:00]', desc: '[DESCRIPCIÓN DE EJEMPLO DEL REPORTAJE]', youtube: '', file: '', poster: '' },
-  { id: 'r2', group: 'featured', title: '[TÍTULO DEL REPORTAJE 2]', who: 'Julio César Martínez', dur: '[00:00]', desc: '[DESCRIPCIÓN DE EJEMPLO DEL REPORTAJE]', youtube: '', file: '', poster: '' },
-  { id: 'r3', group: 'row', title: '[TÍTULO 3]', who: '[PROTAGONISTA]', dur: '[00:00]', desc: '[DESCRIPCIÓN]', youtube: '', file: '', poster: '' },
-  { id: 'r4', group: 'row', title: '[TÍTULO 4]', who: '[PROTAGONISTA]', dur: '[00:00]', desc: '[DESCRIPCIÓN]', youtube: '', file: '', poster: '' },
-  { id: 'r5', group: 'row', title: '[TÍTULO 5]', who: '[PROTAGONISTA]', dur: '[00:00]', desc: '[DESCRIPCIÓN]', youtube: '', file: '', poster: '' },
-  { id: 'r6', group: 'row', title: '[TÍTULO 6]', who: '[PROTAGONISTA]', dur: '[00:00]', desc: '[DESCRIPCIÓN]', youtube: '', file: '', poster: '' },
-  { id: 'a1', group: 'auth', title: 'Entrevista: [NOMBRE Y CARGO]', who: '[INSTITUCIÓN]', dur: '[00:00]', desc: '[DESCRIPCIÓN DE LA ENTREVISTA]', youtube: '', file: '', poster: '' },
-  { id: 'a2', group: 'auth', title: 'Entrevista: [NOMBRE Y CARGO]', who: '[INSTITUCIÓN]', dur: '[00:00]', desc: '[DESCRIPCIÓN DE LA ENTREVISTA]', youtube: '', file: '', poster: '' }
+  { id: 'r1', group: 'featured', title: 'Testimonio anónimo: 22 años en casa, una vida para defenderla', who: 'Testimonio anónimo · Locación anónima',
+    desc: 'El testimonio permite conocer las consecuencias de perder una vivienda después de construir una vida en ella y el largo camino que puede representar buscar justicia.', youtube: '', file: '', poster: '' },
+  { id: 'r2', group: 'featured', title: 'Testimonio anónimo: vivir con miedo', who: 'Testimonio anónimo · Locación anónima',
+    desc: 'A través de su experiencia, cuenta cómo un conflicto por su patrimonio transformó la tranquilidad y la vida cotidiana de toda su familia.', youtube: '', file: '', poster: '' },
+  { id: 'r3', group: 'row', title: 'Hugo Torres Zumalla: las redes detrás del despojo', who: 'Entrevista',
+    desc: 'Una conversación sobre los patrones que se repiten en distintos casos, las posibles redes involucradas y los retos que enfrentan las víctimas.', youtube: 'https://youtu.be/Zj4dB_tgejI', file: '', poster: '' },
+  { id: 'r4', group: 'row', title: 'Abogado: ¿cuándo es despojo y cuándo no?', who: 'Entrevista con un abogado',
+    desc: 'Una mirada jurídica para entender qué se considera despojo, cómo se acredita y qué herramientas legales tienen las personas afectadas.', youtube: '', file: '', poster: '' },
+  { id: 'r5', group: 'row', title: 'Mi casa no es tu casa: las historias detrás del despojo de vivienda en CDMX', who: 'Reportaje del proyecto',
+    desc: 'Reportaje general del proyecto sobre el despojo de vivienda en la Ciudad de México.', youtube: '', file: '', poster: '' }
 ];
 
 // 1.3 Noticias. tipo: op = operativos y detenciones · den = denuncias de personas afectadas · pol = política y contexto
@@ -1592,7 +1623,7 @@ var NEWS = [
 ];
 var NEWS_TYPES = [['all', 'Todas'], ['op', 'Operativos y detenciones'], ['den', 'Denuncias de personas afectadas'], ['pol', 'Política y contexto']];
 
-// 3.2 Etapas del procedimiento (esquema general) [VALIDAR con especialista]
+// 3.2 Etapas del procedimiento (esquema general)
 var FLOW = [
   { t: 'Detectas el problema', s: 'Descubres que perdiste el acceso o el control', who: 'Tú, la policía (911 si hay riesgo)',
     d: 'Descubres que alguien ocupa tu vivienda, que cambiaron las cerraduras o que tu propiedad fue vendida sin tu consentimiento. Si hay violencia o riesgo inmediato, llama al 911.',
@@ -1609,10 +1640,10 @@ var FLOW = [
     branch: 'Si se concluye que no es despojo (por ejemplo, un conflicto de renta o herencia), el asunto se resuelve ante un juez civil.' },
   { t: 'El caso llega ante un juez', s: 'Judicialización', who: 'Fiscalía y juez',
     d: 'Si la Fiscalía lleva el caso ante un juez («judicializa»), se realizan audiencias. Que un caso llegue ante un juez no significa que haya sentencia.',
-    todo: 'Pide información sobre las audiencias y acude con tu asesor jurídico. [VALIDAR etapas del proceso penal]' },
+    todo: 'Pide información sobre las audiencias y acude con tu asesor jurídico.' },
   { t: 'Resolución y devolución', s: 'Restitución del inmueble', who: 'Juez y Fiscalía',
     d: 'El proceso puede terminar en una resolución y en la restitución del inmueble: devolverlo a quien lo poseía. La devolución formal puede tardar aun después de que la autoridad asegure o recupere el inmueble.',
-    todo: 'Da seguimiento a la devolución y guarda toda la documentación. [VALIDAR]' }
+    todo: 'Da seguimiento a la devolución y guarda toda la documentación.' }
 ];
 
 // 4.4 Glosario. «rev: true» = definición agregada por el equipo de desarrollo, pendiente de revisión jurídica.
@@ -1646,21 +1677,20 @@ var TEAM = ['Paulina Arriola', 'David Aguilera', 'Nicolás Tapia', 'Isabel Tress
 // 5.4 Biblioteca: [título, institución o medio, fecha, enlace]
 var LIB = [
   { cat: 'Normas y documentos oficiales', items: [
-    ['Código Penal para el Distrito Federal, artículos 237 y 238 (despojo)', 'Procuraduría Ambiental y del Ordenamiento Territorial (PAOT)', '[FECHA DE CONSULTA]', 'https://paot.org.mx/centro/leyes-normas-htmls/c-digo-penal-para-1.html'],
+    ['Código Penal para el Distrito Federal, artículos 237 y 238 (despojo)', 'Procuraduría Ambiental y del Ordenamiento Territorial (PAOT)', '', 'https://paot.org.mx/centro/leyes-normas-htmls/c-digo-penal-para-1.html'],
     ['Comunicado CS2026-388: detienen a dos presuntos integrantes de «La Anti-Unión»', 'Fiscalía General de Justicia de la CDMX', '10 de noviembre de 2026', 'https://www.fgjcdmx.gob.mx/comunicacion/nota/CS2026-388'],
     ['Proponen agilizar la devolución de inmuebles a víctimas de despojo (comunicado)', 'Congreso de la Ciudad de México', 'septiembre de 2026', 'https://www.congresocdmx.gob.mx/comsoc-buscan-agilizar-devolucion-inmuebles-victimas-despojo-7894-1.html'],
     ['Iniciativa sobre devolución de inmuebles (texto)', 'Congreso de la Ciudad de México', 'septiembre de 2026', 'https://ciudadana.congresocdmx.gob.mx/Iniciativa/iniciativa/8228'],
-    ['Recupera Gobierno capitalino 9 inmuebles gracias a la labor del Gabinete contra Despojos', 'Jefatura de Gobierno de la CDMX', '[FECHA]', 'https://www.jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/recupera-gobierno-capitalino-9-inmuebles-gracias-la-labor-del-gabinete-contra-despojos'],
-    ['[DOCUMENTOS OFICIALES PENDIENTES: Plan de Política Criminal 2026, balance del Gabinete, informe de la Fiscalía]', '', '', '']
+    ['Recupera Gobierno capitalino 9 inmuebles gracias a la labor del Gabinete contra Despojos', 'Jefatura de Gobierno de la CDMX', '', 'https://www.jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/recupera-gobierno-capitalino-9-inmuebles-gracias-la-labor-del-gabinete-contra-despojos'],
   ] },
   { cat: 'Datos y cifras', items: [
     ['25,018 carpetas de enero de 2020 a abril de 2026', 'Animal Político', '17 de junio de 2026', ''],
-    ['Aumentan carpetas de investigación en 11 delitos señalados como prioritarios por Fiscalía de CDMX', 'El Universal', '[FECHA]', 'https://www.eluniversal.com.mx/metropoli/aumentan-carpetas-de-investigacion-en-11-delitos-senalados-como-prioritarios-por-fiscalia-de-cdmx-narcomenudeo-el-que-mas-crecio/'],
-    ['Denuncias por despojo van al alza en la CDMX', 'El Universal', '[FECHA]', 'https://www.eluniversal.com.mx/metropoli/denuncias-por-despojo-van-al-alza-en-la-cdmx/'],
+    ['Aumentan carpetas de investigación en 11 delitos señalados como prioritarios por Fiscalía de CDMX', 'El Universal', '', 'https://www.eluniversal.com.mx/metropoli/aumentan-carpetas-de-investigacion-en-11-delitos-senalados-como-prioritarios-por-fiscalia-de-cdmx-narcomenudeo-el-que-mas-crecio/'],
+    ['Denuncias por despojo van al alza en la CDMX', 'El Universal', '', 'https://www.eluniversal.com.mx/metropoli/denuncias-por-despojo-van-al-alza-en-la-cdmx/'],
     ['De 2019 a octubre de 2022 van 15 mil despojos denunciados en FGJ', 'Excélsior', 'noviembre de 2022', 'https://www.excelsior.com.mx/nacional/de-2019-a-octubre-de-2022-van-15-mil-despojos-denunciados-en-fgj/1552719'],
     ['Nota sobre el Plan de Política Criminal 2025', 'La Jornada', '13 de febrero de 2025', 'https://www.jornada.com.mx/2025/02/13/capital/027n2cap'],
     ['Difieren gobierno y fiscalía de CDMX sobre efectividad contra el despojo', 'Proceso', '6 de agosto de 2026', 'https://www.proceso.com.mx/nacional/cdmx/2026/8/6/difieren-gobierno-y-fiscalia-de-cdmx-sobre-efectividad-contra-el-despojo-377521.html'],
-    ['Fiscalía capitalina reporta avances en inmuebles recuperados', 'Quadratín', '[FECHA]', 'https://mexico.quadratin.com.mx/fiscalia-capitalina-reporta-avances-en-inmuebles-recuperados/'],
+    ['Fiscalía capitalina reporta avances en inmuebles recuperados', 'Quadratín', '', 'https://mexico.quadratin.com.mx/fiscalia-capitalina-reporta-avances-en-inmuebles-recuperados/'],
     ['Censo de Población y Vivienda 2020', 'INEGI', '2020', '']
   ] },
   { cat: 'Prensa (casos y noticias)', items: [
@@ -1679,7 +1709,6 @@ var LIB = [
   ] },
   { cat: 'Estudios académicos', items: [
     ['Linz, J. y Soto Villagrán, P. Soñar con quedarse (desalojos forzados y mujeres en la Ciudad de México)', 'Revista INVI', '2022', 'https://www.scielo.cl/scielo.php?pid=S0718-83582022000100010&script=sci_arttext'],
-    ['[ESTUDIOS ADICIONALES POR AGREGAR]', '', '', '']
   ] }
 ];
 
@@ -1740,7 +1769,7 @@ function onScroll() {
 window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
 totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
-/* ---------- 4. IMÁGENES DE DEMOSTRACIÓN (se generan; sustituir con «img»/«poster») ---------- */
+/* ---------- 4. ILUSTRACIONES DE RESPALDO (se muestran si una imagen «img»/«poster» no existe o no carga) ---------- */
 function art(i) {
   var pal = [['#1b1a16', '#7a2326'], ['#201e19', '#a02a2e'], ['#12110e', '#4a4538'], ['#1d1b17', '#8a2c2f'], ['#171612', '#5b3a2e'], ['#1a1915', '#6a2528']][i % 6];
   var seed = (i + 3) * 9301, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -1753,7 +1782,7 @@ function art(i) {
   }
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + pal[0] + '"/><stop offset="1" stop-color="' + pal[1] + '"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/>' + b +
     '<g fill="#F3EBDD" opacity=".16" transform="translate(1180 170)"><circle cx="110" cy="110" r="95"/><path d="M60 170h100l30 330H30z"/></g>' +
-    '<text x="34" y="868" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#F3EBDD" opacity=".55">IMAGEN DE DEMOSTRACIÓN</text></svg>';
+    '</svg>';
   return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
 }
 function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + art(i) : art(i); }
@@ -1776,6 +1805,8 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
     var c = CASES[i];
     $('#st-n').textContent = pad(i + 1);
     var t = $('#st-title'); t.textContent = ''; rich(c.title, t);
+    var cr = $('#st-credit');
+    if (c.credit) { cr.hidden = false; cr.href = c.credit.url; cr.textContent = 'Imagen: ' + c.credit.name; cr.title = 'Ver la fuente original de la imagen'; } else cr.hidden = true;
     var d = $('#st-date'); d.textContent = ''; rich(c.date, d);
     var l = $('#st-loc'); l.textContent = ''; rich(c.loc, l);
     var ds = $('#st-desc'); ds.textContent = ''; rich(c.desc, ds);
@@ -1822,14 +1853,20 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
     var ti = $('#cd-title'); ti.textContent = ''; rich(c.title, ti);
     var me = $('#cd-meta'); me.textContent = ''; rich(c.date + ' · ' + c.loc, me);
     function sec(id, h) { var s = el('section', 'cd-sec'); s.id = id; s.appendChild(el('h4', null, h)); box.appendChild(s); return s; }
-    sec('cd-contexto', 'Contexto').appendChild(richEl('p', null, c.context));
+    var cc = $('#cd-credit');
+    if (c.credit) { cc.hidden = false; cc.href = c.credit.url; cc.textContent = 'Imagen: ' + c.credit.name; } else cc.hidden = true;
+    blocks(sec('cd-contexto', 'Contexto'), c.context);
     var tl = el('ol', 'timeline');
-    c.timeline.forEach(function (t) { var li = el('li'); li.appendChild(richEl('b', null, t[0])); li.appendChild(richEl('span', null, t[1])); tl.appendChild(li); });
+    c.timeline.forEach(function (t) {
+      var li = el('li'); li.appendChild(el('b', null, t[0])); var sp = el('span', null, t[1]); li.appendChild(sp);
+      if (t[2]) { var sub = el('ul', 'cd-ul'); t[2].forEach(function (x) { sub.appendChild(el('li', null, x)); }); li.appendChild(sub); }
+      tl.appendChild(li);
+    });
     sec('cd-cronologia', 'Cronología de acontecimientos').appendChild(tl);
-    sec('cd-juridica', 'Situación jurídica').appendChild(richEl('p', null, c.legal));
-    sec('cd-medios', 'Repercusión mediática').appendChild(richEl('p', null, c.media));
-    var ul = el('ul'); c.sources.forEach(function (s) { var li = el('li'); if (s[1]) { var a = el('a', null, s[0]); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); } else li.appendChild(richEl('span', null, s[0])); ul.appendChild(li); });
-    var sf = sec('cd-fuentes', 'Fuentes documentales'); sf.appendChild(ul); sf.appendChild(richEl('p', 'note', 'Los datos de este caso son de demostración hasta verificarse. [SUSTITUIR por fuentes documentales]'));
+    blocks(sec('cd-juridica', 'Situación jurídica'), c.legal);
+    blocks(sec('cd-medios', 'Repercusión mediática'), c.media);
+    var ul = el('ul', 'cd-src'); c.sources.forEach(function (s) { var li = el('li'); if (s[1]) { li.appendChild(document.createTextNode(s[0] + ' ')); var a = el('a', null, 'Consultar'); a.href = s[1]; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); } else li.appendChild(document.createTextNode(s[0])); ul.appendChild(li); });
+    sec('cd-fuentes', 'Fuentes documentales').appendChild(ul);
     document.body.classList.add('lock'); dlg.showModal(); dlg.scrollTop = 0;
   }
   $('#st-open').addEventListener('click', function () { openCase(idx); });
@@ -1851,7 +1888,7 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
     var b = el('button', 'vcard'); b.type = 'button'; b.setAttribute('aria-label', 'Ver video: ' + v.title);
     var p = el('span', 'poster'); p.style.backgroundImage = bg(v.poster, i + 2);
     var pl = el('span', 'play'); pl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>'; p.appendChild(pl);
-    p.appendChild(richEl('span', 'dur', v.dur)); b.appendChild(p);
+    b.appendChild(p);
     var t = el('span', 'vt'); t.appendChild(richEl('h4', null, v.title)); t.appendChild(richEl('span', 'who', v.who));
     if (!small) t.appendChild(richEl('p', null, v.desc));
     b.appendChild(t); b.addEventListener('click', function () { open(v); }); return b;
@@ -1865,12 +1902,10 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
     } else if (v.file) {
       var vd = el('video'); vd.src = v.file; vd.controls = true; vd.autoplay = true; vd.playsInline = true; box.appendChild(vd);
     } else {
-      var m = el('div', 'vmiss'); var inner = el('div'); inner.appendChild(el('p', null, 'Video pendiente.'));
-      var q = el('p'); q.appendChild(document.createTextNode('Agrega un enlace de YouTube en el campo ')); q.appendChild(el('code', null, 'youtube'));
-      q.appendChild(document.createTextNode(' o un archivo local en el campo ')); q.appendChild(el('code', null, 'file')); q.appendChild(document.createTextNode(' del objeto VIDEOS.')); inner.appendChild(q); m.appendChild(inner); box.appendChild(m);
+      var m = el('div', 'vmiss'); var inner = el('div'); inner.appendChild(el('p', null, 'Este reportaje estará disponible próximamente.')); m.appendChild(inner); box.appendChild(m);
     }
     var t = $('#vd-title'); t.textContent = ''; rich(v.title, t);
-    var d = $('#vd-desc'); d.textContent = ''; rich(v.who + ' · ' + v.dur + ' · ' + v.desc, d);
+    var d = $('#vd-desc'); d.textContent = ''; rich(v.who + ' · ' + v.desc, d);
     document.body.classList.add('lock'); dlg.showModal();
   }
   function stop() { box.textContent = ''; document.body.classList.remove('lock'); }
@@ -1879,9 +1914,10 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   VIDEOS.forEach(function (v, i) {
     if (v.group === 'featured') $('#featured').appendChild(card(v, i, false));
-    else if (v.group === 'row') $('#vrow').appendChild(card(v, i, true));
-    else $('#auth-videos').appendChild(card(v, i, false));
+    else $('#vrow').appendChild(card(v, i, true));
   });
+  // 3.3 La voz de un abogado: una sola voz (el mismo reportaje «r4» de la sección 1.5)
+  VIDEOS.forEach(function (v, i) { if (v.id === 'r4') $('#auth-videos').appendChild(card(v, i, false)); });
 })();
 
 /* ---------- 7. NOTICIAS ---------- */
@@ -1906,7 +1942,7 @@ function bg(img, i) { return img ? 'url("' + img.replace(/"/g, '%22') + '"),' + 
   }
   NEWS_TYPES.forEach(function (t) {
     var b = el('button', null, t[1]); b.type = 'button'; b.setAttribute('aria-pressed', t[0] === 'all');
-    b.addEventListener('click', function () { cur = t[0]; $$('button', fl).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); updatePH(); });
+    b.addEventListener('click', function () { cur = t[0]; $$('button', fl).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); render(); });
     fl.appendChild(b);
   });
   render();
@@ -1988,46 +2024,24 @@ function colChart(host, o) {
 }
 function tbody(sel) { var t = $(sel + ' tbody'); t.textContent = ''; return t; }
 
-// 2.2 Serie anual
+// 2.2 Serie anual: solo cifras publicadas. 2022 no tiene total anual publicado por separado, así que queda en blanco (ver metodología).
 (function () {
   var years = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
-  var data = years.map(function (y) { return y === 2022 ? { y: y, v: r10(est2022), est: true } : { y: y, v: PUB[y], est: false }; });
-  var iMax = 0; data.forEach(function (d, i) { if (d.v > data[iMax].v) iMax = i; });
-  var groups = data.map(function (d, i) {
-    var cap = (i === iMax || d.est || d.y === 2025) ? ((d.est ? '≈ ' : '') + fmt(d.v)) : null;
-    return { lab: String(d.y), aria: d.y + ': ' + (d.est ? 'aproximadamente ' : '') + fmt(d.v) + ' carpetas' + (d.est ? ' (estimado)' : ''),
-      bars: [{ v: d.v, est: d.est, hot: d.y === 2025, cap: cap }], tipV: (d.est ? '≈ ' : '') + fmt(d.v) + ' carpetas', tipL: 'Año ' + d.y,
-      tipS: d.est ? 'Estimado: no hay cifra publicada. Sale de restar los demás años a los 25,018 de 2020–abril 2026.' : '' };
+  var data = years.map(function (y) { return { y: y, v: PUB[y] == null ? null : PUB[y] }; });
+  var pub = data.filter(function (d) { return d.v != null; });
+  var iMax = 0; pub.forEach(function (d, i) { if (d.v > pub[iMax].v) iMax = i; });
+  var groups = data.map(function (d) {
+    if (d.v == null) return { lab: String(d.y), aria: d.y + ': sin total anual publicado por separado',
+      bars: [{ v: 0, cap: 'n. d.' }], tipV: 'Sin cifra', tipL: 'Año ' + d.y, tipS: 'No hay un total anual publicado por separado para este año.' };
+    var cap = (d === pub[iMax] || d.y === 2025) ? fmt(d.v) : null;
+    return { lab: String(d.y), aria: d.y + ': ' + fmt(d.v) + ' carpetas', bars: [{ v: d.v, hot: d.y === 2025, cap: cap }], tipV: fmt(d.v) + ' carpetas', tipL: 'Año ' + d.y, tipS: '' };
   });
   colChart($('#chart-anual'), { max: 5000, ticks: [0, 1000, 2000, 3000, 4000, 5000], groups: groups });
   var tb = tbody('#anual-table');
-  data.forEach(function (d) { var tr = el('tr'); tr.appendChild(el('td', null, String(d.y))); tr.appendChild(el('td', 'n', (d.est ? '≈ ' : '') + fmt(d.v))); tr.appendChild(el('td', null, d.est ? 'Estimado' : 'Publicada')); tb.appendChild(tr); });
-  var hi = data[iMax], lo = data.reduce(function (a, d) { return d.v < a.v ? d : a; }, data[0]);
+  data.forEach(function (d) { var tr = el('tr'); tr.appendChild(el('td', null, String(d.y))); tr.appendChild(el('td', 'n', d.v == null ? 'n. d.' : fmt(d.v))); tr.appendChild(el('td', null, d.v == null ? 'Sin total anual publicado por separado' : 'Publicada')); tb.appendChild(tr); });
+  var hi = pub[iMax], lo = pub.reduce(function (a, d) { return d.v < a.v ? d : a; }, pub[0]);
   var chg = (PUB[2025] / PUB[2024] - 1) * 100;
-  $('#anual-callout').textContent = 'El total anual más alto de la serie fue el de ' + hi.y + ' (' + fmt(hi.v) + ') y el más bajo, el de ' + lo.y + ' (' + fmt(lo.v) + '). Bajó año con año de 2021 a 2024 y en 2025 subió alrededor de ' + Math.round(chg) + '% frente a 2024 (' + fmt(PUB[2025]) + '). Aun así, 2025 sigue por debajo de todos los años de 2019 a 2023.';
-})();
-
-// 2.2 2025 contra 2026
-(function () {
-  var cuts = [
-    { lab: 'Ene–jun', full: 'Enero–junio', a: P25.jun, b: cut26(6), est: false },
-    { lab: 'Ene–jul', full: 'Enero–julio', a: P25.jul, b: cut26(7), est: false },
-    { lab: 'Ene–sep', full: 'Enero–septiembre', a: P25.sep, b: cut26(9), est: false },
-    { lab: 'Ene–oct', full: 'Enero–octubre', a: r10(est25oct), b: cut26(10), est: true }];
-  var groups = cuts.map(function (c) {
-    var pct = (c.b / c.a - 1) * 100;
-    c.pctTxt = c.est ? ('≈ ' + (pct >= 0 ? '+' : '−') + Math.abs(Math.round(pct)) + '%') : ((pct >= 0 ? '+' : '−') + fmt1(Math.abs(pct)) + '%');
-    return { lab: c.lab, sub: (c.est ? '≈ ' : '') + fmt(c.a) + ' → ' + fmt(c.b),
-      aria: c.full + ': ' + (c.est ? 'aproximadamente ' : '') + fmt(c.a) + ' carpetas en 2025 y ' + fmt(c.b) + ' en 2026 (' + c.pctTxt + ')',
-      bars: [{ v: c.a, s: 1, est: c.est }, { v: c.b, hot: true }], pill: c.pctTxt,
-      tipV: (c.est ? '≈ ' : '') + fmt(c.a) + ' → ' + fmt(c.b), tipL: c.full + ': 2025 y 2026',
-      tipS: c.pctTxt + ' de 2025 a 2026' + (c.est ? '. El dato de 2025 es estimado: no hay cifra publicada.' : '') };
-  });
-  colChart($('#chart-comp'), { max: 4000, ticks: [0, 1000, 2000, 3000, 4000], groups: groups });
-  var tb = tbody('#comp-table');
-  cuts.forEach(function (c) { var tr = el('tr'); tr.appendChild(el('td', null, c.full)); tr.appendChild(el('td', 'n', (c.est ? '≈ ' : '') + fmt(c.a))); tr.appendChild(el('td', 'n', fmt(c.b))); tr.appendChild(el('td', 'n', (c.b - c.a >= 0 ? '+' : '−') + fmt(Math.abs(c.b - c.a)) + ' (' + c.pctTxt + ')')); tb.appendChild(tr); });
-  var diffs = cuts.map(function (c) { return Math.abs(c.b - c.a); });
-  $('#comp-callout').textContent = 'En lo que va de 2026 el registro está por encima del mismo periodo de 2025, pero por poco: entre cerca de ' + (Math.round(Math.min.apply(null, diffs) / 10) * 10) + ' y ' + (Math.round(Math.max.apply(null, diffs) / 10) * 10) + ' carpetas más según el corte, es decir, entre ≈ 1% y 3%. Son diferencias pequeñas, que apuntan a un nivel parecido y no a un salto. Con el cambio de metodología de 2026, conviene leerlas con cautela.';
+  $('#anual-callout').textContent = 'De los años con total publicado, el más alto fue ' + hi.y + ' (' + fmt(hi.v) + ') y el más bajo, ' + lo.y + ' (' + fmt(lo.v) + '). Bajó año con año de 2021 a 2024 y en 2025 subió alrededor de ' + Math.round(chg) + '% frente a 2024 (' + fmt(PUB[2025]) + '). Aun así, 2025 sigue por debajo de 2019, 2020, 2021 y 2023.';
 })();
 
 // 2.3 Medidores
@@ -2187,7 +2201,7 @@ $$('.m-fill').forEach(function (m) { if (reduce) m.style.width = m.dataset.w + '
     var pv = el('button', 'round'); pv.type = 'button'; pv.setAttribute('aria-label', 'Etapa anterior'); pv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; pv.disabled = i === 0; pv.style.opacity = i === 0 ? .35 : 1;
     var nx = el('button', 'round'); nx.type = 'button'; nx.setAttribute('aria-label', 'Etapa siguiente'); nx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; nx.disabled = i === FLOW.length - 1; nx.style.opacity = i === FLOW.length - 1 ? .35 : 1;
     pv.addEventListener('click', function () { show(cur - 1); }); nx.addEventListener('click', function () { show(cur + 1); });
-    n.appendChild(pv); n.appendChild(nx); panel.appendChild(n); updatePH();
+    n.appendChild(pv); n.appendChild(nx); panel.appendChild(n);
   }
   ol.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); show(Math.min(FLOW.length - 1, cur + 1)); btns[cur].focus(); }
@@ -2218,7 +2232,6 @@ $$('.m-fill').forEach(function (m) { if (reduce) m.style.width = m.dataset.w + '
     var res = GLOSS.filter(function (g) { return (!letter || norm(g[0]).charAt(0).toUpperCase() === letter) && (!qq || norm(g[0]).indexOf(qq) >= 0 || norm(g[1]).indexOf(qq) >= 0); });
     res.forEach(function (g) {
       var d = el('details'), s = el('summary'); hl(g[0], qq, s);
-      if (g[2]) { var c = el('span', 'chip est', 'por revisar'); c.style.cssText = 'font:600 11px "Public Sans",sans-serif;margin-left:auto;margin-right:12px'; s.appendChild(c); }
       var df = el('div', 'def'); df.appendChild(el('p', null, g[1])); d.appendChild(s); d.appendChild(df);
       if (qq && res.length <= 2) d.open = true; list.appendChild(d);
     });
@@ -2232,26 +2245,23 @@ $$('.m-fill').forEach(function (m) { if (reduce) m.style.width = m.dataset.w + '
 (function () {
   var t = $('#team');
   TEAM.forEach(function (n) {
-    var p = el('div', 'person'), im = el('div', 'ph-img'); im.appendChild(el('i', 'key')); im.appendChild(el('span', null, 'FOTO')); p.appendChild(im);
-    p.appendChild(el('b', null, n)); p.appendChild(richEl('span', 'r', '[RESPONSABILIDAD]')); t.appendChild(p);
+    var p = el('div', 'person'); p.appendChild(el('i', 'key')); p.appendChild(el('b', null, n)); t.appendChild(p);
   });
   var lib = $('#library');
   LIB.forEach(function (cat) {
     var box = el('div', 'lib'); box.appendChild(el('h4', null, cat.cat)); var ol = el('ol');
     cat.items.forEach(function (it) {
       var li = el('li');
-      if (!it[1] && !it[2] && !it[3]) { li.appendChild(richEl('span', null, it[0])); ol.appendChild(li); return; }
       li.appendChild(el('strong', null, it[0])); li.appendChild(document.createTextNode(' '));
-      var em = el('em'); rich(it[1] + (it[2] ? ' · ' + it[2] : ''), em); li.appendChild(em);
+      var em = el('em'); em.textContent = [it[1], it[2]].filter(Boolean).join(' · '); li.appendChild(em);
       if (it[3]) { li.appendChild(document.createTextNode(' · ')); var a = el('a', null, 'Ver documento'); a.href = it[3]; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); }
-      else li.appendChild(richEl('span', null, ' · [ENLACE PENDIENTE]'));
       ol.appendChild(li);
     });
     box.appendChild(ol); lib.appendChild(box);
   });
 })();
 
-/* ---------- 13. ENLACES INTERNOS Y CONTENIDO PENDIENTE ---------- */
+/* ---------- 13. ENLACES INTERNOS ---------- */
 $$('[data-open]').forEach(function (a) {
   a.addEventListener('click', function (e) {
     var t = document.getElementById(a.dataset.open); if (!t) return; e.preventDefault();
@@ -2259,14 +2269,6 @@ $$('[data-open]').forEach(function (a) {
     t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
 });
-var phIdx = -1;
-function updatePH() { $('#ph-n').textContent = $$('mark.ph').length; }
-$('#ph-btn').addEventListener('click', function () {
-  var all = $$('mark.ph'); if (!all.length) return; phIdx = (phIdx + 1) % all.length;
-  var m = all[phIdx], d = m.closest('details'); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
-  m.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash');
-});
-updatePH();
 })();
 
 </script>
